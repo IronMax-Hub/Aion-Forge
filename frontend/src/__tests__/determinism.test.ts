@@ -289,6 +289,11 @@ describe("Serialization", () => {
     }
   });
 
+  it("refuses a file whose ID does not match its seed, which would overwrite another saved universe", () => {
+    const meta = { snapshotId: makeUniverseId(42), seed: 7, name: "Edited", rulesVersion: 20 };
+    expect(deserializeUniverse(JSON.stringify({ version: 2, meta }))).toBeNull();
+  });
+
   it("returns null for malformed JSON, unknown formats, and format 2 without a rules version", () => {
     expect(deserializeUniverse("not json")).toBeNull();
     expect(deserializeUniverse('{"version":1}')).toBeNull();

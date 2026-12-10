@@ -21,7 +21,7 @@ import { makeConfig, DEFAULT_CONFIG, CONFIG_LABELS } from "./simulation/config";
 import type { UniverseConfig } from "./simulation/config";
 import { compareUniverses, makeExperimentRecord, buildSnapshot } from "./simulation/experiment";
 import { SIMULATION_RULES_VERSION } from "./simulation/version";
-import type { UniverseSnapshot, UniverseComparison, ExperimentRecord } from "./simulation/experiment";
+import type { UniverseSnapshot, UniverseComparison } from "./simulation/experiment";
 import { StarPanel } from "./ui/StarPanel";
 import { BlackHolePanel } from "./ui/BlackHolePanel";
 import { centralBlackHoleFor } from "./simulation/blackHole";
@@ -52,13 +52,11 @@ import { biosphereEntry, civilizationEntry, galaxyEntry, planetEntry, starEntry 
 import type { Entry, SubjectRef } from "./ui/encyclopedia/entry";
 import type { UniverseIndex } from "./simulation/universeIndex";
 import { bodyName, moonName, starName, planetLifeLabel, lifeMarkerLabel, civilizationMarkerLabel, formatSolarMasses, PLANET_TYPE_LABEL } from "./ui/format";
-import { makeUniverseId, generateUniverseSummary, importUniverseFromFile } from "./simulation/persistence";
+import { makeUniverseId, generateUniverseSummary } from "./simulation/persistence";
 import { isSeed, MAX_SEED } from "./simulation/rng";
 import type { UniverseMeta, DiscoveryItem } from "./simulation/persistence";
-import { makeJournalEntry } from "./simulation/journal";
-import type { JournalEntry } from "./simulation/journal";
 import * as api from "./api/client";
-import { importLocalDataOnce } from "./api/importLocalData";
+import { useLibrary } from "./ui/useLibrary";
 import { createSurveyClient } from "./workers/surveyClient";
 import { createSurveyPool, surveyPoolSize } from "./workers/surveyPool";
 import SurveyWorker from "./workers/survey.worker?worker";
@@ -107,10 +105,6 @@ const THERMAL_POLL_MS = 5000;
 const SLOW_FPS = 20;
 const SLOW_SECONDS = 3;
 const SPEED_GUARD_WARMUP_SECONDS = 3;
-
-function storageErrorMessage(err: unknown): string {
-  return err instanceof api.StorageError ? err.message : "Saving failed";
-}
 
 /** A system's bodies that are worlds: its planets, each followed by its moon worlds (MO6). */
 function bodiesOf(planets: Planet[]): Planet[] {
@@ -182,11 +176,8 @@ export default function App() {
   const [baselineSnapshot,  setBaselineSnapshot]  = useState<UniverseSnapshot | null>(null);
   const [comparison,        setComparison]        = useState<UniverseComparison | null>(null);
   // Saved data lives in MySQL behind the local API; these hold the latest copy
-  const [experiments,       setExperiments]       = useState<ExperimentRecord[]>([]);
-  const [gallery,           setGallery]           = useState<UniverseMeta[]>([]);
-  const [discoveries,       setDiscoveries]       = useState<DiscoveryItem[]>([]);
-  const [bookmarks,         setBookmarks]         = useState<JournalEntry[]>([]);
-  const [storageError,      setStorageError]      = useState<string | null>(null);
+  const library = useLibrary();
+  const { gallery, discoveries, experiments, storageError, withStorage, refreshGallery, saveUniverse } = library;
   const [showGallery,       setShowGallery]       = useState(false);
 
   const [selectedStar,         setSelectedStar]         = useState<Star | null>(null);
@@ -465,49 +456,9 @@ export default function App() {
     lab.compareReveal();
   }, [baselineSnapshot]);
 
-  /** Run a database operation; on failure show why in the status bar instead of saving. */
-  const withStorage = useCallback(async (operation: () => Promise<void>) => {
-    try {
-      await operation();
-      setStorageError(null);
-    } catch (err) {
-      setStorageError(storageErrorMessage(err));
-    }
-  }, []);
-
-  const refreshGallery = useCallback(async () => {
-    const [universes, found] = await Promise.all([api.fetchUniverses(), api.fetchDiscoveries()]);
-    setGallery(universes);
-    setDiscoveries(found);
-  }, []);
-
-  // Load saved data once, after importing any data this browser saved before the database existed
-  useEffect(() => {
-    if (!api.STORAGE_ENABLED) return;
-    let cancelled = false;
-    importLocalDataOnce()
-      .then(() => Promise.all([api.fetchUniverses(), api.fetchDiscoveries(), api.fetchExperiments(), api.fetchBookmarks()]))
-      .then(([universes, found, log, marks]) => {
-        if (cancelled) return;
-        setGallery(universes);
-        setDiscoveries(found);
-        setExperiments(log);
-        setBookmarks(marks);
-        setStorageError(null);
-      })
-      .catch((err) => { if (!cancelled) setStorageError(storageErrorMessage(err)); });
-    return () => { cancelled = true; };
-  }, []);
-
-  const handleSaveExperiment = useCallback(() => {
-    if (!comparison) return;
-    const record = makeExperimentRecord(comparison);
-    void withStorage(async () => {
-      await api.saveExperiment(record);
-      setExperiments(await api.fetchExperiments());
-      setComparison(null);
-    });
-  }, [comparison, withStorage]);
+  const handleSaveExperiment = () => {
+    if (comparison) void library.saveExperiment(makeExperimentRecord(comparison), () => setComparison(null));
+  };
 
   const handleSaveToGallery = useCallback(() => {
     const snap = cachedSnapshotRef.current;
@@ -540,11 +491,8 @@ export default function App() {
       isFavorite: false,
       rulesVersion: SIMULATION_RULES_VERSION,
     };
-    void withStorage(async () => {
-      await api.saveUniverse(meta);
-      await refreshGallery();
-    });
-  }, [currentSeed, universeConfig, galaxyType, refreshGallery, withStorage]);
+    void saveUniverse(meta);
+  }, [currentSeed, universeConfig, galaxyType, saveUniverse]);
 
   // Regenerate a saved universe under the current rules and store its new counts
   const handleRecountUniverse = (meta: UniverseMeta) => void withStorage(async () => {
@@ -572,57 +520,20 @@ export default function App() {
     generate(meta.seed, meta.config);
   }, [generate]);
 
-  const handleImport = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-    const meta = await importUniverseFromFile(file);
     e.target.value = "";
-    if (!meta) { setStorageError("That file is not a saved Aion Forge universe"); return; }
-    await withStorage(async () => {
-      await api.saveUniverse(meta);
-      await refreshGallery();
-    });
-  }, [refreshGallery, withStorage]);
-
-  const handleSaveDiscovery = useCallback((item: DiscoveryItem) => {
-    void withStorage(async () => {
-      await api.saveDiscovery(item);
-      await refreshGallery();
-    });
-  }, [refreshGallery, withStorage]);
-
-  const handleToggleFavorite = (meta: UniverseMeta) => void withStorage(async () => {
-    await api.updateUniverse(meta.snapshotId, { isFavorite: !meta.isFavorite });
-    await refreshGallery();
-  });
-
-  const handleRenameUniverse = (snapshotId: string, name: string) => void withStorage(async () => {
-    await api.updateUniverse(snapshotId, { name });
-    await refreshGallery();
-  });
-
-  const handleRemoveUniverse = (snapshotId: string) => void withStorage(async () => {
-    await api.deleteUniverse(snapshotId);
-    await refreshGallery();
-  });
-
-  const handleRemoveDiscovery = (id: string) => void withStorage(async () => {
-    await api.deleteDiscovery(id);
-    await refreshGallery();
-  });
-
-  const isSelectedStarBookmarked = !!selectedStar
-    && bookmarks.some((b) => b.starId === selectedStar.id && b.galaxySeed === currentSeed);
-
-  const handleToggleBookmark = () => {
-    if (!selectedStar) return;
-    const star = selectedStar;
-    void withStorage(async () => {
-      if (isSelectedStarBookmarked) await api.deleteBookmark(currentSeed, star.id);
-      else                          await api.saveBookmark(makeJournalEntry(star, currentSeed));
-      setBookmarks(await api.fetchBookmarks());
-    });
+    if (file) await library.importFile(file);
   };
+
+  const handleSaveDiscovery = (item: DiscoveryItem) => void library.saveDiscovery(item);
+  const handleToggleFavorite = (meta: UniverseMeta) => void library.toggleFavorite(meta);
+  const handleRenameUniverse = (snapshotId: string, name: string) => void library.renameUniverse(snapshotId, name);
+  const handleRemoveUniverse = (snapshotId: string) => void library.removeUniverse(snapshotId);
+  const handleRemoveDiscovery = (id: string) => void library.removeDiscovery(id);
+
+  const isSelectedStarBookmarked = !!selectedStar && library.isBookmarked(selectedStar, currentSeed);
+  const handleToggleBookmark = () => { if (selectedStar) void library.toggleBookmark(selectedStar, currentSeed); };
 
   const handleApplyConfig = useCallback((next: UniverseConfig) => {
     setUniverseConfig(next);

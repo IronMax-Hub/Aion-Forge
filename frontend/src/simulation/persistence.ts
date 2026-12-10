@@ -76,6 +76,8 @@ export function deserializeUniverse(raw: string): UniverseMeta | null {
     const parsed = JSON.parse(raw) as { version?: unknown; meta?: Partial<UniverseMeta> };
     // Seed 0 is a universe like any other: test the value, not its truthiness (AF-017)
     if (!isSeed(parsed.meta?.seed)) return null;
+    // The ID names the record it would replace: one that does not match its seed would overwrite another universe
+    if (parsed.meta.snapshotId !== makeUniverseId(parsed.meta.seed)) return null;
     if (parsed.version === 1) return { ...parsed.meta, rulesVersion: 1 } as UniverseMeta;
     if (parsed.version === 2 && typeof parsed.meta.rulesVersion === "number") return parsed.meta as UniverseMeta;
     return null;

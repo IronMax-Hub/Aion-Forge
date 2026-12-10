@@ -305,6 +305,24 @@ describe("survey client", () => {
     expect(back.seen.results).toEqual([cannedSurvey(100000)]);
   });
 
+  it("follows a survey of the same universe still running, rather than starting it again", async () => {
+    const worker = fakeWorker();
+    const client = createSurveyClient(() => worker);
+    client.request(100000, makeConfig(100000), recordingHandlers().handlers);
+    client.request(42, makeConfig(42), recordingHandlers().handlers);
+    const back = recordingHandlers();
+    client.request(100000, makeConfig(100000), back.handlers);   // back before the first answer
+    const recount = client.survey(42, makeConfig(42));             // a Library recount of a running survey
+    expect(worker.requests.length).toBe(2);
+
+    worker.answer(1);
+    expect(back.seen.results).toEqual([]);                         // seed 42's answer is not seed 100000's
+    worker.answer(0);
+    expect(back.seen.results).toEqual([cannedSurvey(100000)]);
+    expect(back.seen.progress).toEqual([0, 0.5]);
+    await expect(recount).resolves.toEqual(cannedSurvey(42));
+  });
+
   it("answers a one-off survey with a promise, without disturbing the universe on screen", async () => {
     const worker = fakeWorker();
     const client = createSurveyClient(() => worker);

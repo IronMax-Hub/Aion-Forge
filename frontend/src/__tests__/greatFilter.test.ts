@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { makeConfig } from "../simulation/config";
+import { makeConfig, PRESETS } from "../simulation/config";
 import { buildGalaxyConfig } from "../simulation/galaxy";
 import { generateStarsFor, UNIVERSE_AGE_GYR } from "../simulation/star";
 import type { Star } from "../simulation/star";
 import { generatePlanetsFor } from "../simulation/planet";
 import { generateBiosphere } from "../simulation/biosphere";
-import { generateCivilization, mindCanUseFire, techLevelToStage } from "../simulation/civilization";
+import { generateCivilization, mindCanUseFire, techLevelToStage, FIRE_MIN_LAND, FIRE_MIN_O2_BAR, FIRE_MIN_PRESSURE_BAR } from "../simulation/civilization";
 import { surveyLife } from "../simulation/lifeSurvey";
 import { breakdown, FILTER_MIN_ARRIVING, funnelOf, GATES, quantile, spreadOf, stoppedAt } from "../simulation/greatFilter";
 import type { UniverseIndex } from "../simulation/universeIndex";
@@ -16,8 +16,7 @@ function starsOf(seed: number): Star[] {
 }
 
 /** How many gates a planet passes in a row, counted from the generators rather than the index. */
-function directGates(seed: number, stars: Star[]): number[] {
-  const config = makeConfig(seed);
+function directGates(seed: number, stars: Star[], config = makeConfig(seed)): number[] {
   const out: number[] = [];
   for (const star of stars) {
     for (const planet of generatePlanetsFor(star, seed, config).planets) {
@@ -139,13 +138,24 @@ describe("where worlds stop", () => {
   });
 
   it("counts which of fire's conditions fail where minds have no fire, a mind in water among them (rules v17)", () => {
-    const index = indexOf100000();
-    const fire = breakdown(index, seedStars, "fire");
-    expect(fire.stopped).toBe(0);   // rules v20: no minds (v19: one, without fire; v18: 10 − 3)
-    // Every stopped world fails at least one condition, and none fails more than the stopped count
-    const { noLand, thinAir, lowOxygen, inWater } = fire.fire!;
-    expect(noLand + thinAir + lowOxygen + inWater).toBeGreaterThanOrEqual(fire.stopped);
-    for (const n of [noLand, thinAir, lowOxygen, inWater]) expect(n).toBeLessThanOrEqual(fire.stopped);
+    // Rules v20: Familiar Reality has no minds (v19: one, without fire; v18: 10 − 3), so Abundant Life's
+    // laws, whose first 300 stars include star 70's mind without fire
+    const config = makeConfig(SEED, PRESETS.find((p) => p.name === "Abundant Life")!.values);
+    const stars = generateStarsFor(buildGalaxyConfig(SEED, config), UNIVERSE_AGE_GYR, config).stars.slice(0, 300);
+    const fire = breakdown(surveyLife(stars, SEED, config).index, stars, "fire");
+    expect(fire.stopped).toBeGreaterThan(0);
+
+    // The same counts read straight from the generators
+    const fireGate = GATES.findIndex((g) => g.id === "fire");
+    const reached = directGates(SEED, stars, config);
+    const stopped = stars.flatMap((star) => generatePlanetsFor(star, SEED, config).planets).filter((_, i) => reached[i] === fireGate);
+    expect(fire.stopped).toBe(stopped.length);
+    expect(fire.fire).toEqual({
+      noLand: stopped.filter((p) => p.surface!.landFraction < FIRE_MIN_LAND).length,
+      thinAir: stopped.filter((p) => p.surface!.pressureBar < FIRE_MIN_PRESSURE_BAR).length,
+      lowOxygen: stopped.filter((p) => p.surface!.o2Bar < FIRE_MIN_O2_BAR).length,
+      inWater: stopped.filter((p) => p.life!.phylogeny.mind!.habitat !== "land").length,
+    });
   });
 
   it("interpolates quantiles", () => {

@@ -1,7 +1,8 @@
 // Main-thread side of the life survey worker (a pool of workers since
 // 2026-10-02, surveyPool.ts, which answers as one).
 //
-// Each request gets a new generation number. Only the latest request's
+// Each request gets a new generation number, unless the same universe is
+// still being surveyed: then it follows that survey. Only the latest request's
 // progress and result reach its handlers; answers about a universe the viewer
 // has already left are dropped (though still cached, since they are correct).
 // Results are cached by rules version, seed and parameters, so returning to a
@@ -41,7 +42,7 @@ export function createSurveyClient(createWorker: () => SurveyWorkerLike) {
   let worker: SurveyWorkerLike | null = null;
   let lastGeneration = 0;
   let latest = 0;
-  const waiting = new Map<number, { resolve(survey: LifeSurvey): void; reject(error: Error): void }>();
+  const waiting = new Map<number, { resolve(survey: LifeSurvey): void; reject(error: Error): void }[]>();
   let latestHandlers: SurveyHandlers | null = null;
   const pendingKeys = new Map<number, string>();
   const cache = new Map<string, LifeSurvey>();
@@ -59,16 +60,24 @@ export function createSurveyClient(createWorker: () => SurveyWorkerLike) {
     }
     if (message.kind !== "progress") {
       pendingKeys.delete(message.generation);
-      const promise = waiting.get(message.generation);
+      const promises = waiting.get(message.generation) ?? [];
       waiting.delete(message.generation);
-      if (promise && message.kind === "result") promise.resolve(message.survey);
-      if (promise && message.kind === "error") promise.reject(new Error(message.message));
+      for (const promise of promises) {
+        if (message.kind === "result") promise.resolve(message.survey);
+        else promise.reject(new Error(message.message));
+      }
     }
     if (message.generation !== latest || !latestHandlers) return;
 
     if (message.kind === "progress") latestHandlers.onProgress(message.fraction);
     else if (message.kind === "result") latestHandlers.onResult(message.survey);
     else latestHandlers.onError(message.message);
+  }
+
+  /** The generation of a survey of this universe still running, if any. */
+  function runningGeneration(key: string): number | null {
+    for (const [generation, pendingKey] of pendingKeys) if (pendingKey === key) return generation;
+    return null;
   }
 
   /** Sends a request to the worker, starting the worker if needed. */
@@ -83,18 +92,26 @@ export function createSurveyClient(createWorker: () => SurveyWorkerLike) {
 
   /** Survey a universe. Handlers of any earlier request stop being called. */
   function request(seed: number, config: UniverseConfig, handlers: SurveyHandlers): void {
-    latest = ++lastGeneration;
     latestHandlers = handlers;
     const key = surveyCacheKey(seed, config);
 
     const cached = cache.get(key);
     if (cached) {
+      latest = ++lastGeneration;
       remember(key, cached);
       handlers.onResult(cached);
       return;
     }
 
     handlers.onProgress(0);
+    // A survey of this universe still running (the viewer left and came back, or a Library
+    // recount asked for it): follow it rather than start the same work again
+    const running = runningGeneration(key);
+    if (running !== null) {
+      latest = running;
+      return;
+    }
+    latest = ++lastGeneration;
     post(latest, seed, config, key);
   }
 
@@ -106,10 +123,11 @@ export function createSurveyClient(createWorker: () => SurveyWorkerLike) {
       remember(key, cached);
       return Promise.resolve(cached);
     }
-    const generation = ++lastGeneration;
+    const running = runningGeneration(key);
+    const generation = running ?? ++lastGeneration;
     return new Promise((resolve, reject) => {
-      waiting.set(generation, { resolve, reject });
-      post(generation, seed, config, key);
+      waiting.set(generation, [...(waiting.get(generation) ?? []), { resolve, reject }]);
+      if (running === null) post(generation, seed, config, key);
     });
   }
 

@@ -25,7 +25,7 @@ function lineage(id: number, parentId: number | null, traits: Partial<Genome>, e
 
 const state = (lineages: Lineage[]): EvolutionState => ({
   lineages, nextId: lineages.length, startedGyr: 0.6, endedGyr: null, firsts: [], catastrophes: [],
-  lightBiomass: 0, chemicalBiomass: 0, totalBiomass: 0,
+  lightBiomass: 0, oxygenicBiomass: 0, chemicalBiomass: 0, totalBiomass: 0,
 });
 
 describe("the mind threshold (owner decision: the Intelligence setting shrinks the headroom above 0.5)", () => {

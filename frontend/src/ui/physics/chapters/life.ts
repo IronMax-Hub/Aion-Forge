@@ -9,7 +9,7 @@ import {
 } from "../../../simulation/evolution/environment";
 import { TRAIT_RANGES } from "../../../simulation/evolution/genome";
 import {
-  AEROBIC_YIELD, CHEMICAL_SUPPLY, COST, DRIFT_TOLERANCE, KILL_CHANCE, LINEAGE_CAP, MAX_LEVEL, MULTICELLULAR_LOG10_KG, MUTATION_SIGMA,
+  AEROBIC_YIELD, CHEMICAL_SUPPLY, OXYGENIC_LIMIT_NM, COST, DRIFT_TOLERANCE, KILL_CHANCE, LINEAGE_CAP, MAX_LEVEL, MULTICELLULAR_LOG10_KG, MUTATION_SIGMA,
   PREDATION_LOSS, WATER_SIGHT, WATER_O2_SHARE, SPECIATION_PER_GYR, TROPHIC_EFFICIENCY,
 } from "../../../simulation/evolution/engine";
 import { MASS_EXTINCTION_SHARE } from "../../../simulation/history";
@@ -160,8 +160,8 @@ export const life: Chapter = {
       id: "life-chemistry",
       confidence: "speculative",
       title: "Life changes its air",
-      statement: "Light users make oxygen and life respires it; life living on chemical energy makes methane in oxygen-poor water. The balance is solved each step.",
-      rule: `O₂ made ${O2_PRODUCTION_BAR_PER_GYR} bar/Gyr per unit of light-user biomass × g; respired ${O2_RESPIRATION_PER_GYR} per Gyr × O₂ × biomass; CH₄ made ${CH4_PRODUCTION_BAR_PER_GYR} bar/Gyr per unit of chemical-user biomass × anaerobic share × g`,
+      statement: "Light users whose pigments absorb blue to near-red light make oxygen, and life respires it; light users absorbing further into the infrared live without making any. Life living on chemical energy makes methane in oxygen-poor water. The balance is solved each step.",
+      rule: `O₂ made ${O2_PRODUCTION_BAR_PER_GYR} bar/Gyr per unit of biomass of light users absorbing at or below ${OXYGENIC_LIMIT_NM} nm × g; respired ${O2_RESPIRATION_PER_GYR} per Gyr × O₂ × biomass; CH₄ made ${CH4_PRODUCTION_BAR_PER_GYR} bar/Gyr per unit of chemical-user biomass × anaerobic share × g`,
       constants: [],
       why: "Earth's oxygen is life's. Production over respiration sets an Earth-like biosphere near 0.21 bar.",
       limits: ["Global oxygen sets every lineage's chemistry: no anoxic niches, so methane stays low on oxygen-rich worlds."],

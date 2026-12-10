@@ -3,7 +3,7 @@ import { bodyPlan, bodyPlans, heritageOf, lengthOf, pigmentColour } from "../ren
 import type { AnimalPlan, MorphologyEnvironment, ProducerPlan } from "../rendering/life/morphology";
 import type { Lineage } from "../simulation/evolution/engine";
 import type { Genome } from "../simulation/evolution/genome";
-import { makeConfig } from "../simulation/config";
+import { makeConfig, PRESETS } from "../simulation/config";
 import { buildGalaxyConfig } from "../simulation/galaxy";
 import { generateStarsFor, UNIVERSE_AGE_GYR } from "../simulation/star";
 import { generatePlanetsFor, solidWorldOf } from "../simulation/planet";
@@ -104,12 +104,12 @@ describe("body plans", () => {
 });
 
 describe("body plans of real planets", () => {
-  const seed = 100000;
-  const config = makeConfig(seed);
+  const seed = 7777;
+  // Under rules v20 no living body in seed 100000's Familiar Reality reaches 1 g (v19: 101-3, 445-5 and
+  // 1660-1), so seed 7777 under Abundant Life's laws, whose star 1155 holds an ocean world with a living mind
+  const config = makeConfig(seed, PRESETS.find((p) => p.name === "Abundant Life")!.values);
   const stars = generateStarsFor(buildGalaxyConfig(seed, config), UNIVERSE_AGE_GYR, config).stars;
-  // Three stars with living complex life today (rules v19; no living body in this universe reaches 1 kg,
-  // so planets with bodies of 1 g or more: 101-3, 445-5 and 1660-1)
-  const hosts = [101, 445, 1660].map((id) => stars[id]);
+  const hosts = [1155].map((id) => stars[id]);
   const living: { world: SolidWorld; planetId: number; starId: number }[] = [];
   for (const star of hosts) {
     for (const planet of generatePlanetsFor(star, seed, config).planets) {
@@ -119,7 +119,7 @@ describe("body plans of real planets", () => {
   }
 
   it("give every lineage of a living, complex planet a sound plan", () => {
-    expect(living.length).toBe(3);
+    expect(living.length).toBe(1);
     const kinds = new Set<string>();
     for (const { world, planetId, starId } of living) {
       const plans = bodyPlans(world.history.life!.lineages, earth, { galaxySeed: seed, starId, planetId });

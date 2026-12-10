@@ -194,7 +194,8 @@ export const TILT_WANDER = { stepSigmaDeg: 5, rangeDeg: 20 } as const;
 // (owner decision: anchored on Earth). −ln(0.2) / (0.7 · 0.5 Gyr) ≈ 4.6.
 export const ORIGIN_PER_GYR_PER_WATER_AREA = 4.6;
 // Life's oxygen (owner decision): light users make it, life respires it.
-// Production per unit of light-user biomass (engine.ts units), × g like the
+// Only pigments at or below OXYGENIC_LIMIT_NM make it (rules v20, engine.ts).
+// Production per unit of oxygen-making light-user biomass (engine.ts units), × g like the
 // other gases; respiration and decay take O₂ × total biomass × RESPIRATION.
 // Their ratio sets the balance: Earth-like biomass (light ≈ 0.5 of 0.55) holds
 // ~0.21 bar. Production is high enough that early anoxic light users (biomass
@@ -261,8 +262,9 @@ export interface WorldState {
   bandOcean: Float64Array;
   /** Each band's share of liquid water: open, or under an ice shell its heat flow allows (IH3). */
   bandLiquid: Float64Array;
-  /** Life's biomass at the end of the step (engine.ts units): light users, chemical users, all. */
+  /** Life's biomass at the end of the step (engine.ts units): light users, those making oxygen, chemical users, all. */
   lightBiomass: number;
+  oxygenicBiomass: number;
   chemicalBiomass: number;
   totalBiomass: number;
 }
@@ -434,6 +436,7 @@ export function runWorldHistory(
     bandOcean: new Float64Array(BAND_COUNT),
     bandLiquid: new Float64Array(BAND_COUNT),
     lightBiomass: 0,
+    oxygenicBiomass: 0,
     chemicalBiomass: 0,
     totalBiomass: 0,
   };
@@ -628,7 +631,7 @@ export function runWorldHistory(
     // Life's O₂ from last step's biomass (a one-step lag keeps the order explicit):
     // dO₂/dt = production − respiration·O₂, solved exactly over the step, so the
     // O₂ relaxes towards production / respiration however fast life turns it over
-    const production = O2_PRODUCTION_BAR_PER_GYR * state.lightBiomass * g;
+    const production = O2_PRODUCTION_BAR_PER_GYR * state.oxygenicBiomass * g;
     const respiration = O2_RESPIRATION_PER_GYR * state.totalBiomass;
     /** O₂ after this step's production and respiration, from a starting level. */
     const breathed = (o2Start: number) => respiration > 0
@@ -700,7 +703,7 @@ export function runWorldHistory(
       meanK: climate.meanK, axialTiltDeg, steam, iceFraction: climate.iceFraction,
       openOceanFraction: climate.openOceanFraction, openLandFraction: climate.openLandFraction,
       bandK: climate.bandK, iced: climate.iced, bandOcean: Float64Array.from(bandOcean), bandLiquid,
-      lightBiomass: 0, chemicalBiomass: 0, totalBiomass: 0,
+      lightBiomass: 0, oxygenicBiomass: 0, chemicalBiomass: 0, totalBiomass: 0,
     };
     const snapshot: WorldSnapshot = { ...state, dtGyr: dt, substeps, impact, volcanicPulse, events: stepEvents };
 
@@ -719,6 +722,7 @@ export function runWorldHistory(
     if (life !== null && life.endedGyr === null) {
       mind ??= findMind(life, threshold, t);
       state.lightBiomass = snapshot.lightBiomass = life.lightBiomass;
+      state.oxygenicBiomass = snapshot.oxygenicBiomass = life.oxygenicBiomass;
       state.chemicalBiomass = snapshot.chemicalBiomass = life.chemicalBiomass;
       state.totalBiomass = snapshot.totalBiomass = life.totalBiomass;
     }

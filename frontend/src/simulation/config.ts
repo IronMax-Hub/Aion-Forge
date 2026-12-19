@@ -49,7 +49,7 @@ export interface Preset {
 export const PRESETS: Preset[] = [
   {
     name: "Familiar Reality",
-    description: "Default laws. The universe as we know it.",
+    description: "Default laws. The universe as we know it. Minds are rare.",
     values: { ...DEFAULT_CONFIG },
   },
   {

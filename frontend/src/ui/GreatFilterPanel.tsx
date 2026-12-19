@@ -292,6 +292,12 @@ export function GreatFilterPanel({ index, stars, gate, onGate, onOpenWorld, onCl
               {filterStep && <> The filter, the steepest gate that at least ten worlds reach, is <strong>{filterStep.gate.label}</strong>: {formatPercent(filterStep.share)} of the worlds that reach it pass.</>}
             </p>
             <FunnelBars funnel={funnel} gate={gate} onGate={onGate} />
+            {funnel.steps.find((s) => s.gate.id === "mind")?.passed === 0 && (
+              <p className="gf-text">
+                No world in this universe grew a mind. That is the usual outcome: under the default laws most universes have none.
+                The Abundant Life and Eternal Stars presets, under Physical parameters, make a mind or two likelier.
+              </p>
+            )}
             {gate && <Breakdown index={index} stars={stars} gate={gate} onOpenWorld={onOpenWorld} />}
             <ManySeeds seed={seed} surveySeed={surveySeed} />
             <p className="gf-limits">

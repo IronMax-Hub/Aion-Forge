@@ -127,18 +127,18 @@ Sound is off by default; turn it on from the status bar.
 
 ## Quick Start Seeds
 
-These seeds produce universes worth exploring. Figures are for the default parameters under simulation rules v19, as the life survey counts them: planets with organisms today (microbial or more advanced), moon worlds with organisms, civilizations (living or in ruins), and how many systems host a civilization that got past farming.
+These seeds produce universes worth exploring. Figures are for the default parameters under simulation rules v20, as the life survey counts them: planets with organisms today (microbial or more advanced), moon worlds with organisms, civilizations (living or in ruins), and how many systems host a civilization that got past farming.
 
 | Seed | Galaxy Type | Planets with organisms | Moon worlds with organisms | Civilizations | Systems past agriculture |
 |------|-------------|---:|---:|---:|---:|
-| `404040` | Elliptical | 1724 | 710 | 4 | 2 |
-| `3141592` | Spiral | 1704 | 548 | 3 | 1 |
-| `100000` | Spiral | 1659 | 438 | 1 | 0 |
-| `271828` | Elliptical | 1667 | 658 | 1 | 0 |
-| `161803` | Elliptical | 1640 | 796 | 0 | 0 |
-| `137035` | Irregular | 1417 | 131 | 0 | 0 |
+| `3141592` | Spiral | 1702 | 548 | 2 | 0 |
+| `404040` | Elliptical | 1727 | 709 | 0 | 0 |
+| `271828` | Elliptical | 1667 | 657 | 0 | 0 |
+| `100000` | Spiral | 1658 | 438 | 0 | 0 |
+| `161803` | Elliptical | 1643 | 796 | 0 | 0 |
+| `137035` | Irregular | 1419 | 131 | 0 | 0 |
 
-With 2,000 stars per universe, default parameters give these seeds about 1,400 to 1,750 planets with organisms. Three-quarters of stars are red dwarfs, as in the Milky Way, and they outlive the universe; their planets, close in and often locked facing their star, get life easily, but under dim red light and their young stars' flares it nearly always stays microbial. Worlds absorbing more starlight than a moist atmosphere can radiate lose their oceans in a runaway greenhouse, and planets larger than about 1.75 Earth radii keep thick gas envelopes with no surface. A civilization begins when a lineage that eats other life and is heavier than a gram evolves enough information processing to count as a mind; under these rules that happens a handful of times per universe at most, and many of those species have since died out. Civilizations need fire to get past farming, and fire needs a mind that lives on land, exposed land and enough oxygen. For a quieter universe, change the laws instead: the **Fragile Life** preset leaves life on about one solid planet in twenty and no minds; **Abundant Life** and **Eternal Stars** give the most life.
+With 2,000 stars per universe, default parameters give these seeds about 1,400 to 1,750 planets with organisms. Three-quarters of stars are red dwarfs, as in the Milky Way, and they outlive the universe; their planets, close in and often locked facing their star, get life easily, but it nearly always stays microbial: most of their starlight is far red, and life tuned to it makes no oxygen. Worlds absorbing more starlight than a moist atmosphere can radiate lose their oceans in a runaway greenhouse, and planets larger than about 1.75 Earth radii keep thick gas envelopes with no surface. A civilization begins when a lineage that eats other life and is heavier than a gram evolves enough information processing to count as a mind; under these rules most universes have none and a few have one or two, and many of those species have since died out. Civilizations need fire to get past farming, and fire needs a mind that lives on land, exposed land and enough oxygen. For a quieter universe, change the laws instead: the **Fragile Life** preset leaves life on about one solid planet in twenty and no minds; **Abundant Life** and **Eternal Stars** give the most life.
 
 Generating a universe takes about 20 seconds on a four-core machine (under a minute on one core), because every planet's life is evolved through its history; the survey runs in the background on all cores but one, with a progress bar.
 
@@ -222,7 +222,7 @@ Distances in light-years use a display convention — the default galaxy radius 
 
 ## Current Status
 
-**Simulation rules v19** (November 2026). Version 1.0 and its enhancements, Worlds Up Close, The Galaxy Through Time, the central black hole, and the October 2026 scientific audit's corrections are in. What each rule says, where it comes from and how far to trust it is on the in-app **Physics** page and in `Documents/physics.md`.
+**Simulation rules v20** (December 2026). Version 1.0 and its enhancements, Worlds Up Close, The Galaxy Through Time, the central black hole, and the October 2026 scientific audit's corrections are in. What each rule says, where it comes from and how far to trust it is on the in-app **Physics** page and in `Documents/physics.md`.
 
 ### Simulation
 
@@ -236,7 +236,7 @@ Distances in light-years use a display convention — the default galaxy radius 
 * World histories over billions of years — the star brightens, volcanoes outgas CO₂, land and seafloor weather it away, worlds freeze over and thaw, air escapes to space, and oceans boil once a world absorbs more than a moist atmosphere can radiate (the runaway greenhouse limit). Today's climate, pressure and atmosphere are what that history leaves
 * Life that begins by chance where there is liquid water, then branches, adapts and dies out inside its planet's history: lineages with a six-trait genome, sharing energy through food chains, shaped by light, oxygen, gravity, ultraviolet, flares and catastrophes; their oxygen and methane change the air
 * Minds that evolve, not ones that are rolled: a lineage that eats other life, weighs more than a gram and processes enough information becomes a mind. Its civilization farms, and with fire on land it can go on to industry, communication networks and space, or collapse and leave ruins
-* Life, minds and civilizations are **speculative models**: Earth is the only example of life known. Under v19, life is common and minds are rare, a few per universe at most, because red dwarfs' dim light rarely lets life fill its air with oxygen. Each rule on the Physics page is marked established, approximate, speculative or illustrative
+* Life, minds and civilizations are **speculative models**: Earth is the only example of life known. Under v20, life is common and minds are rare, none in most universes, because life around red dwarfs drifts to far-red pigments that make no oxygen. Each rule on the Physics page is marked established, approximate, speculative or illustrative
 * Atmospheric composition — N₂, CO₂, O₂, CH₄ and ozone as the world history left them, water vapour by Clausius–Clapeyron, N₂O from living biomass, CO₂, NO₂ and CFCs from industry, and on giants hydrogen, helium, methane or carbon monoxide by chemical equilibrium, ammonia and water. Oxygen alone does not prove life: worlds that lost water to space keep its oxygen
 * Transit spectra — each planet's transit depth from 0.3 to 20 µm, observed over 1 to 200 transits with photon noise, each gas's detection significance, and a verdict from strong biosignature to technosignature. How it works: `Documents/spectrum.md`
 * The Encyclopedia — an entry for the galaxy and every star, planet, moon world, biosphere and civilization, written from the simulation's data, each sentence traceable to the fields it came from
@@ -248,7 +248,7 @@ Distances in light-years use a display convention — the default galaxy radius 
 * Life survey run on all cores but one in background workers; saved counts are marked when they were made under older rules. Every world's facts go into one index (`universeIndex.ts`) that the encyclopedia, Great Filter and Physics page read
 * Over 700 tests: determinism for every layer, physics and climate checks, population probes against measured astronomy, and reference entries
 
-The simulation rules carry a version number (`frontend/src/simulation/version.ts`). It rises whenever a change alters what a seed produces, so older saved figures can be recognised. What changed from v18 to v19: `Documents/Phase-3-v18-to-v19.md`.
+The simulation rules carry a version number (`frontend/src/simulation/version.ts`). It rises whenever a change alters what a seed produces, so older saved figures can be recognised. What changed from v18 to v19: `Documents/Phase-3-v18-to-v19.md`; from v19 to v20: `Documents/Rules-v20-Photosynthesis.md`.
 
 ### Enhancement I — The Observatory
 

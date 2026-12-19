@@ -6,19 +6,20 @@ import { generatePlanetsFor } from "../simulation/planet";
 import type { Planet } from "../simulation/planet";
 import type { Star } from "../simulation/star";
 import { generateBiosphere } from "../simulation/biosphere";
-import { makeConfig } from "../simulation/config";
+import { makeConfig, PRESETS } from "../simulation/config";
 import { surveyLife, ORGANISM_STAGES } from "../simulation/lifeSurvey";
 import type { SystemCivilization, SystemLife } from "../simulation/lifeSurvey";
 import { generateCivilization } from "../simulation/civilization";
 import { civilizationMarkerLabel, lifeMarkerLabel } from "../ui/format";
 
 const SEED = 100000;
-const config = makeConfig(SEED);
+// Abundant Life's laws: under rules v20 Familiar Reality has no civilizations, and this sample needs one
+const config = makeConfig(SEED, PRESETS.find((p) => p.name === "Abundant Life")!.values);
 const allStars = generateStarsFor(
   { type: pickGalaxyType(createRNG(SEED)), particleCount: 500, seed: SEED, scale: 120 }, 13.7, config,
 ).stars;
-// The first 300, and star 1660, the one with a civilization under rules v19
-const stars = [...allStars.slice(0, 300), allStars[1660]];   // a sample: the survey reads each star the same way
+// The first 300, among them star 70, the one with a civilization under rules v20
+const stars = allStars.slice(0, 300);   // a sample: the survey reads each star the same way
 const survey = surveyLife(stars, SEED, config);
 
 describe("life survey", () => {

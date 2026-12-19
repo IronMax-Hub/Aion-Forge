@@ -66,21 +66,6 @@ export function filterByCategory(
   return sortTimeline(timeline).filter((e) => e.category === category);
 }
 
-export function filterByImportance(
-  timeline: UniverseTimeline,
-  min: Importance
-): HistoricalEvent[] {
-  const minRank = IMPORTANCE_RANK[min];
-  return sortTimeline(timeline).filter((e) => IMPORTANCE_RANK[e.importance] >= minRank);
-}
-
-export function filterBySubject(
-  timeline: UniverseTimeline,
-  subjectId: string
-): HistoricalEvent[] {
-  return sortTimeline(timeline).filter((e) => e.subjectId === subjectId);
-}
-
 // ── ID counter — deterministic per timeline build ─────────────────────────────
 
 let _nextId = 0;

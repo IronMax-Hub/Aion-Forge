@@ -117,7 +117,7 @@ function lineage(habitat: Habitat, level: number, bandBiomass: number[], traits:
 
 const state = (lineages: Lineage[], catastrophes: EvolutionState["catastrophes"] = []): EvolutionState => ({
   lineages, nextId, startedGyr: 0.6, endedGyr: null, firsts: [], catastrophes,
-  lightBiomass: 0, chemicalBiomass: 0, totalBiomass: 0,
+  lightBiomass: 0, oxygenicBiomass: 0, chemicalBiomass: 0, totalBiomass: 0,
 });
 
 describe("the phylogeny summary", () => {

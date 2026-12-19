@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { makeConfig } from "../simulation/config";
+import { makeConfig, PRESETS } from "../simulation/config";
 import type { UniverseConfig } from "../simulation/config";
 import { buildGalaxyConfig } from "../simulation/galaxy";
 import type { GalaxyConfig } from "../simulation/galaxy";
@@ -30,12 +30,13 @@ interface Sample {
   index: UniverseIndex;
 }
 
-// Stars added to a seed's sample for a kind of world its first stars lack: under rules v19 civilizations
-// are rare, and seed 100000's only one, in ruins, is at star 1660
-const EXTRA_STARS: Record<number, number[]> = { 100000: [1660] };
+// Under rules v20 Familiar Reality has no minds and no complex ocean worlds in these samples (v19: seed
+// 100000's one civilization, in ruins, at star 1660), so a fourth sample takes two stars of seed 7777 under
+// Abundant Life's laws: 800, a world of ruins, and 1155, an ocean world with complex life and a mind
+const ABUNDANT = PRESETS.find((p) => p.name === "Abundant Life")!.values;
 
-function sampleOf(seed: number): Sample {
-  const config = makeConfig(seed);
+function sampleOf(seed: number, values: Partial<Omit<UniverseConfig, "seed">> = {}, starIds?: number[]): Sample {
+  const config = makeConfig(seed, values);
   const galaxy = buildGalaxyConfig(seed, config);
   const stars = generateStarsFor(galaxy, UNIVERSE_AGE_GYR, config).stars;
   const worlds = new Map<string, SolidWorld>();
@@ -45,7 +46,7 @@ function sampleOf(seed: number): Sample {
     return world;
   };
   const rows: IndexRow[] = [];
-  const systems = [...stars.slice(0, SAMPLE_STARS), ...(EXTRA_STARS[seed] ?? []).map((id) => stars[id])].map((star) => {
+  const systems = (starIds ? starIds.map((id) => stars[id]) : stars.slice(0, SAMPLE_STARS)).map((star) => {
     const system = generatePlanetsFor(star, seed, config, keep);
     rows.push(...indexRowsFor(system, star, seed, config));
     return { star, planets: system.planets };
@@ -54,7 +55,7 @@ function sampleOf(seed: number): Sample {
   return { config, galaxy, ctx: { config, stars, index }, systems, worlds, index };
 }
 
-const samples = [100000, 42, 7777].map(sampleOf);
+const samples = [...[100000, 42, 7777].map((seed) => sampleOf(seed)), sampleOf(7777, ABUNDANT, [800, 1155])];
 
 /** Every sentence of an entry. */
 function sentencesOf(entry: Entry): Sentence[] {

@@ -1,11 +1,11 @@
 import { describe, it, expect } from "vitest";
-import { makeConfig } from "../simulation/config";
+import { makeConfig, PRESETS } from "../simulation/config";
 import { buildGalaxyConfig } from "../simulation/galaxy";
 import { generateStarsFor, UNIVERSE_AGE_GYR } from "../simulation/star";
 import type { Star } from "../simulation/star";
 import { generatePlanetsFor } from "../simulation/planet";
 import { generateBiosphere } from "../simulation/biosphere";
-import { generateCivilization, mindCanUseFire, techLevelToStage } from "../simulation/civilization";
+import { generateCivilization, mindCanUseFire, techLevelToStage, FIRE_MIN_LAND, FIRE_MIN_O2_BAR, FIRE_MIN_PRESSURE_BAR } from "../simulation/civilization";
 import { surveyLife } from "../simulation/lifeSurvey";
 import { breakdown, FILTER_MIN_ARRIVING, funnelOf, GATES, quantile, spreadOf, stoppedAt } from "../simulation/greatFilter";
 import type { UniverseIndex } from "../simulation/universeIndex";
@@ -16,8 +16,7 @@ function starsOf(seed: number): Star[] {
 }
 
 /** How many gates a planet passes in a row, counted from the generators rather than the index. */
-function directGates(seed: number, stars: Star[]): number[] {
-  const config = makeConfig(seed);
+function directGates(seed: number, stars: Star[], config = makeConfig(seed)): number[] {
   const out: number[] = [];
   for (const star of stars) {
     for (const planet of generatePlanetsFor(star, seed, config).planets) {
@@ -81,13 +80,15 @@ describe("the Great Filter funnel", () => {
     // 3, 0, 0 of 6,766). Rules v19, the audit's corrections (Documents/Phase-3-v18-to-v19.md): the runaway
     // limit, the Kroupa IMF with most stars red dwarfs, sub-Neptunes and orbits scaled with the star, and warm
     // water below the triple point as vapour, not ice (whose "liquid under ice" had let life start on warm,
-    // airless worlds). Life is commoner, oxygen and minds far rarer
-    expect(funnel.steps.map((s) => s.passed)).toEqual([5259, 2976, 2333, 396, 35, 26, 1, 0, 0, 0, 0, 0]);
+    // airless worlds). Life is commoner, oxygen and minds far rarer (…, 396, 35, 26, 1, 0, 0, 0, 0, 0).
+    // Rules v20 (Documents/Rules-v20-Photosynthesis.md): photosynthesis counts photons, and only pigments at
+    // or below 750 nm make oxygen, so red-dwarf life drifts into the far red and leaves its air without it
+    expect(funnel.steps.map((s) => s.passed)).toEqual([5259, 2976, 2333, 391, 18, 11, 0, 0, 0, 0, 0, 0]);
     for (let g = 1; g < funnel.steps.length; g++) {
       expect(funnel.steps[g].arrived).toBe(funnel.steps[g - 1].passed);
       expect(funnel.steps[g].passed).toBeLessThanOrEqual(funnel.steps[g].arrived);
     }
-    // The steepest gate that at least ten worlds reach: from v17, a multicellular body to a mind (v19: 1 of 26,
+    // The steepest gate that at least ten worlds reach: from v17, a multicellular body to a mind (v20: 0 of 11; v19: 1 of 26,
     // about 4%; v17–v18: 10 of 116, about 9%); v13–v16, life to light-using life (about 13%); before it,
     // light-using life to an oxygenated sky
     expect(funnel.filter).toBe("mind");
@@ -137,13 +138,24 @@ describe("where worlds stop", () => {
   });
 
   it("counts which of fire's conditions fail where minds have no fire, a mind in water among them (rules v17)", () => {
-    const index = indexOf100000();
-    const fire = breakdown(index, seedStars, "fire");
-    expect(fire.stopped).toBe(1 - 0);   // rules v19: one mind, without fire (v18: 10 − 3)
-    // Every stopped world fails at least one condition, and none fails more than the stopped count
-    const { noLand, thinAir, lowOxygen, inWater } = fire.fire!;
-    expect(noLand + thinAir + lowOxygen + inWater).toBeGreaterThanOrEqual(fire.stopped);
-    for (const n of [noLand, thinAir, lowOxygen, inWater]) expect(n).toBeLessThanOrEqual(fire.stopped);
+    // Rules v20: Familiar Reality has no minds (v19: one, without fire; v18: 10 − 3), so Abundant Life's
+    // laws, whose first 300 stars include star 70's mind without fire
+    const config = makeConfig(SEED, PRESETS.find((p) => p.name === "Abundant Life")!.values);
+    const stars = generateStarsFor(buildGalaxyConfig(SEED, config), UNIVERSE_AGE_GYR, config).stars.slice(0, 300);
+    const fire = breakdown(surveyLife(stars, SEED, config).index, stars, "fire");
+    expect(fire.stopped).toBeGreaterThan(0);
+
+    // The same counts read straight from the generators
+    const fireGate = GATES.findIndex((g) => g.id === "fire");
+    const reached = directGates(SEED, stars, config);
+    const stopped = stars.flatMap((star) => generatePlanetsFor(star, SEED, config).planets).filter((_, i) => reached[i] === fireGate);
+    expect(fire.stopped).toBe(stopped.length);
+    expect(fire.fire).toEqual({
+      noLand: stopped.filter((p) => p.surface!.landFraction < FIRE_MIN_LAND).length,
+      thinAir: stopped.filter((p) => p.surface!.pressureBar < FIRE_MIN_PRESSURE_BAR).length,
+      lowOxygen: stopped.filter((p) => p.surface!.o2Bar < FIRE_MIN_O2_BAR).length,
+      inWater: stopped.filter((p) => p.life!.phylogeny.mind!.habitat !== "land").length,
+    });
   });
 
   it("interpolates quantiles", () => {

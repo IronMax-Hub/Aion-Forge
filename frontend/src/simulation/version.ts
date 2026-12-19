@@ -21,12 +21,14 @@
 // bounded steam worlds and sub-steps across freezing over (A1); the Kroupa IMF,
 // a constant star-formation history, bounded giants and cooling white dwarfs
 // (A2); pair and remnant masses, sub-Neptunes, orbits scaled with the star and
-// hot Jupiters (A3)). Presentation-only changes never bump it.
+// hot Jupiters (A3); v20: photosynthesis counts photons, and only pigments at
+// or below 750 nm make oxygen (owner decision, option B of
+// Documents/Minds-Rarity-Options.md). Presentation-only changes never bump it.
 //
 // Limits: it records which rules made a record, not what those rules were. An
 // older version cannot be re-run; a recount always uses the current rules.
 
-export const SIMULATION_RULES_VERSION = 19;
+export const SIMULATION_RULES_VERSION = 20;
 
 /** Whether a record's numbers were produced by rules older than the current ones. */
 export function countedUnderOlderRules(rulesVersion: number): boolean {

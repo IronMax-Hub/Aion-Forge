@@ -60,7 +60,7 @@ Starting values to tune in C2.10: time-averaged flare UV at full activity, per u
 1. **Mutate.** Each lineage proposes a drifted genome and keeps it unless its potential biomass (what it could hold alone, less what predators able to eat it would take) falls by more than 1%. A lineage stands for a population: better variants spread, and nearly neutral ones can spread by drift.
 2. **Score.** Per band, surplus = intake − costs, as fractions of the energy reaching the lineage.
    - intake = light match × oxygen yield × uptake
-     - light match: the star's Planck spectrum at the absorption peak, relative to its maximum (light users only)
+     - light match: the star's photons per watt at the absorption peak, relative to the best pigment under the Sun, 636 nm (light users only; rules v20). Only pigments at or below 750 nm make oxygen
      - oxygen yield: anaerobic is 1/18 of aerobic; the O₂ giving half the aerobic gain rises as (M / 10⁻⁹ kg)^⅓
      - uptake: need grows as M^¾ (Kleiber) but surface uptake as M^⅔, so a surface-limited body takes in (M / M_cell)^(−1/12); oxygen-powered transport lifts this limit in proportion to the aerobic share
    - costs = maintenance + information · info² + thermal · (ΔT / 10 K)², plus on land support · g · M^(7/12) and UV, plus in shallow water a tenth of that UV

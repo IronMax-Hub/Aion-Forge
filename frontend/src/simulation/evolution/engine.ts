@@ -32,8 +32,9 @@
 //   3. Score and compete. Per band, a lineage's surplus is its intake minus
 //      its costs, as fractions of the energy reaching it:
 //        intake = match × yield(O₂, M) × uptake(O₂, M)
-//          match: light users, the star's Planck spectrum at the absorption
-//                 peak relative to its maximum; others 1.
+//          match: light users, the star's photons per watt at the absorption
+//                 peak, relative to the best pigment under the Sun (rules
+//                 v20): photosynthesis counts photons, not watts. Others 1.
 //          yield: anaerobic 1/18 of aerobic, rising smoothly with O₂. The O₂
 //                 at which half the gain is reached rises with the body's
 //                 linear size, (M / 10⁻⁹ kg)^⅓, since oxygen must diffuse
@@ -73,8 +74,10 @@
 //
 // Assumptions and limits:
 // - Biomass is at equilibrium with each step's energy: no population lags.
-// - Light capture uses the spectrum's shape only; photon counts per watt and
-//   absorption bandwidth are not modelled.
+// - Light capture counts photons at one wavelength, the pigment's peak: every
+//   pigment has the same implicit width, and a far-red photon drives as much
+//   growth as a blue one. Only pigments at or below OXYGENIC_LIMIT_NM make
+//   oxygen (owner decision, rules v20); far-red light users live without it.
 // - All constants are starting values, to be tuned in C2.10 with their reasons
 //   recorded in Documents/evolution.md.
 
@@ -153,9 +156,14 @@ const KILL_SIZE_WEIGHT = 1;      // added per 20 orders of magnitude of body mas
 const KILL_LEVEL_WEIGHT = 0.5;   // added per food-chain level
 const KILL_CHANCE_MAX = 0.95;
 
-// Light capture: Planck's second radiation constant, nm·K; Wien's constant, nm·K
+// Light capture (rules v20, owner decision): Planck's second radiation constant, nm·K
 const PLANCK_C2_NM_K = 1.4388e7;
-const WIEN_NM_K = 2.8978e6;
+// λT where photons per unit wavelength peak (x·eˣ/(eˣ−1) = 4, x = 3.9207): the best pigment, 636 nm under the Sun
+const PHOTON_PEAK_NM_K = PLANCK_C2_NM_K / 3.9207;
+const SUN_TEMPERATURE_K = 5772;
+// Longest wavelength that splits water and makes oxygen: chlorophyll f and d reach ~750 nm;
+// beyond it, bacteriochlorophylls live on light without making oxygen
+export const OXYGENIC_LIMIT_NM = 750;
 
 /** Draw purposes within a lineage's stream. */
 const PURPOSE = { MUTATE: 1, SPECIATE: 2, CHILD: 3, SURVIVE: 16 } as const;
@@ -220,6 +228,8 @@ export interface EvolutionState {
   catastrophes: CatastropheRecord[];
   /** Biomass of light users, of chemical users, and of all life, after the last step. */
   lightBiomass: number;
+  /** Biomass of the light users whose pigments make oxygen (at or below OXYGENIC_LIMIT_NM). */
+  oxygenicBiomass: number;
   chemicalBiomass: number;
   totalBiomass: number;
 }
@@ -255,12 +265,21 @@ function drift(genome: Genome, rng: () => number, factor: number): Genome {
 
 // ── Energy budget ─────────────────────────────────────────────────────────────
 
-/** Share of a star's light a pigment absorbing at `peakNm` catches, relative to one at the spectrum's peak. */
+/** Photons per watt of a star's light at this wavelength (B_λ · λ / T⁴, unnormalised). */
+function photonsPerWatt(nm: number, temperatureK: number): number {
+  return 1 / (pow(nm, 4) * pow(temperatureK, 4) * (exp(PLANCK_C2_NM_K / (nm * temperatureK)) - 1));
+}
+const SUN_BEST_PHOTONS_PER_WATT = photonsPerWatt(PHOTON_PEAK_NM_K / SUN_TEMPERATURE_K, SUN_TEMPERATURE_K);
+
+/** Photons per watt a pigment absorbing at `peakNm` catches from a star, relative to the best pigment under the Sun (1). */
 export function lightMatch(peakNm: number, starTemperatureK: number): number {
   if (starTemperatureK <= 0) return 0;
-  const spectralPeakNm = WIEN_NM_K / starTemperatureK;
-  const planck = (nm: number) => 1 / (pow(nm, 5) * (exp(PLANCK_C2_NM_K / (nm * starTemperatureK)) - 1));
-  return planck(peakNm) / planck(spectralPeakNm);
+  return photonsPerWatt(peakNm, starTemperatureK) / SUN_BEST_PHOTONS_PER_WATT;
+}
+
+/** Whether a light user's pigment can split water and make oxygen. */
+export function makesOxygen(genome: Genome): boolean {
+  return genome.energySource === "light" && genome.absorptionPeakNm <= OXYGENIC_LIMIT_NM;
 }
 
 /** The light a pigment catches in an environment: in a binary, each star's match weighted by its share of the light (BS3). */
@@ -640,7 +659,7 @@ export function startLife(env: Environment): EvolutionState | null {
   if (area <= 0) return null;
   const genome = clampGenome({
     energySource: "chemical",
-    absorptionPeakNm: WIEN_NM_K / env.starTemperatureK,
+    absorptionPeakNm: PHOTON_PEAK_NM_K / env.starTemperatureK,  // where the star gives most photons (v20)
     log10BodyMassKg: TRAIT_RANGES.log10BodyMassKg.min,
     habitat: "deep-water",
     thermalOptimumK: warmth / area,
@@ -655,7 +674,7 @@ export function startLife(env: Environment): EvolutionState | null {
   recordTemperatures([ancestor], env);
   return {
     lineages: [ancestor], nextId: 1, startedGyr: env.tGyr, endedGyr: null, firsts: [], catastrophes: [],
-    lightBiomass: 0, chemicalBiomass: ancestor.biomass, totalBiomass: ancestor.biomass,
+    lightBiomass: 0, oxygenicBiomass: 0, chemicalBiomass: ancestor.biomass, totalBiomass: ancestor.biomass,
   };
 }
 
@@ -743,17 +762,19 @@ export function stepEvolution(previous: EvolutionState, env: Environment, keys: 
   }
 
   let lightBiomass = 0;
+  let oxygenicBiomass = 0;
   let chemicalBiomass = 0;
   let totalBiomass = 0;
   for (const l of alive) {
     totalBiomass += l.biomass;
     if (l.genome.energySource === "light") lightBiomass += l.biomass;
+    if (makesOxygen(l.genome)) oxygenicBiomass += l.biomass;
     if (l.genome.energySource === "chemical") chemicalBiomass += l.biomass;
   }
 
   return {
     lineages, nextId, startedGyr: previous.startedGyr, endedGyr: alive.length === 0 ? t : null,
-    firsts, catastrophes, lightBiomass, chemicalBiomass, totalBiomass,
+    firsts, catastrophes, lightBiomass, oxygenicBiomass, chemicalBiomass, totalBiomass,
   };
 }
 

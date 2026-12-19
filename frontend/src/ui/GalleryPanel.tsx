@@ -120,6 +120,7 @@ export function GalleryPanel({ gallery, discoveries, onLoad, onToggleFavorite, o
                       className="seed-input"
                       style={{ width: "100%", fontSize: 10, padding: "3px 6px", marginTop: 2 }}
                       value={editName}
+                      maxLength={200}
                       autoFocus
                       onChange={(e) => setEditName(e.target.value)}
                       onBlur={() => {

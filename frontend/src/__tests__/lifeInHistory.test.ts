@@ -11,7 +11,7 @@ import { generateCivilization } from "../simulation/civilization";
 import { generateStarsFor, UNIVERSE_AGE_GYR } from "../simulation/star";
 import type { Star } from "../simulation/star";
 import { buildGalaxyConfig } from "../simulation/galaxy";
-import { makeConfig } from "../simulation/config";
+import { makeConfig, PRESETS } from "../simulation/config";
 import type { UniverseConfig } from "../simulation/config";
 
 // Worlds Up Close C2.3b: life lives inside each planet's history.
@@ -40,10 +40,10 @@ const earths = Array.from({ length: 40 }, (_, copy) => earth(copy));
 const seed = 100000;
 const config = makeConfig(seed);
 const allStars = generateStarsFor(buildGalaxyConfig(seed, config), UNIVERSE_AGE_GYR, config).stars;
-// The first hundred systems, the first two whose life oxygenates its air and the only one with a mind
-// (rules v19: oxygen-making life is rare around the red dwarfs that most stars now are, and seed 100000's
-// one mind is at star 1660; under v14–v18 the first minds were at stars 288 and 297)
-const stars = [...allStars.slice(0, 100), allStars[101], allStars[156], allStars[1660]];
+// The first hundred systems and the first two whose life oxygenates its air (rules v19: oxygen-making life
+// is rare around the red dwarfs that most stars now are). Under rules v20 seed 100000 has no mind
+// (v19: star 1660; v14–v18: stars 288 and 297); the mind test reads Abundant Life's star 70
+const stars = [...allStars.slice(0, 100), allStars[101], allStars[156]];
 const worlds = stars.flatMap((star) => generatePlanetsFor(star, seed, config).planets
   .filter((planet) => planet.surface !== null)
   .map((planet) => {
@@ -215,8 +215,11 @@ describe("what life becomes", () => {
   });
 
   it("gives a civilization only to a world where a mind appeared, between life's start and today, no older than life (C2.6)", () => {
+    const abundant = makeConfig(seed, PRESETS.find((p) => p.name === "Abundant Life")!.values);
+    const star70 = generateStarsFor(buildGalaxyConfig(seed, abundant), UNIVERSE_AGE_GYR, abundant).stars[70];
+    const withMind = generatePlanetsFor(star70, seed, abundant).planets.map((planet) => ({ star: star70, planet }));
     let minds = 0;
-    for (const { star, planet } of worlds) {
+    for (const { star, planet } of [...worlds, ...withMind]) {
       const mind = planet.life?.phylogeny.mind ?? null;
       const civ = generateCivilization(generateBiosphere(planet, star), planet, seed).civilization;
       if (!mind) { expect(civ).toBeNull(); continue; }

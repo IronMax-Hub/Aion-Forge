@@ -5,7 +5,7 @@ import type { Planet } from "../simulation/planet";
 import { generateStarsFor, UNIVERSE_AGE_GYR } from "../simulation/star";
 import type { Star } from "../simulation/star";
 import { buildGalaxyConfig } from "../simulation/galaxy";
-import { makeConfig } from "../simulation/config";
+import { makeConfig, PRESETS } from "../simulation/config";
 import { generateBiosphere } from "../simulation/biosphere";
 import { generateCivilization, canSustainFire, mindCanUseFire } from "../simulation/civilization";
 import { derivePhysics, atmosphereClassOf } from "../simulation/planetPhysics";
@@ -15,10 +15,8 @@ import { derivePhysics, atmosphereClassOf } from "../simulation/planetPhysics";
 
 const seed = 100000;
 const config = makeConfig(seed);
-// 510 stars: from rules v17 the first civilization without fire is star 507's (a mind in deep water)
 const allStars = generateStarsFor(buildGalaxyConfig(seed, config), UNIVERSE_AGE_GYR, config).stars;
-// The first 510, and star 1660, whose mind has no fire (rules v19: seed 100000's only civilization)
-const stars = [...allStars.slice(0, 510), allStars[1660]];
+const stars = allStars.slice(0, 510);
 const all: { star: Star; planet: Planet }[] = stars.flatMap((star) =>
   generatePlanetsFor(star, seed, config).planets.map((planet) => ({ star, planet })));
 const solid = all.filter(({ planet }) => hasSolidSurface(planet));
@@ -118,8 +116,12 @@ describe("fire", () => {
   });
 
   it("stops every civilization without fire (on its world, or because its mind lives in water) short of industry", () => {
+    // Under rules v20 Familiar Reality has no minds: add Abundant Life's star 70, whose mind has no fire
+    const abundant = makeConfig(seed, PRESETS.find((p) => p.name === "Abundant Life")!.values);
+    const star70 = generateStarsFor(buildGalaxyConfig(seed, abundant), UNIVERSE_AGE_GYR, abundant).stars[70];
+    const withMind = generatePlanetsFor(star70, seed, abundant).planets.map((planet) => ({ star: star70, planet }));
     let fireless = 0;
-    for (const { star, planet } of all) {
+    for (const { star, planet } of [...all, ...withMind]) {
       const bio = generateBiosphere(planet, star);
       const civ = generateCivilization(bio, planet, seed).civilization;
       if (!civ || mindCanUseFire(planet)) continue;

@@ -62,10 +62,13 @@ const oxic = seeds.map((s) => run(s, 40, (step) => earthLike(0.6 + step * 0.1, o
 
 describe("energy budget", () => {
   it("catches the most light with a pigment at the star's spectral peak", () => {
-    expect(lightMatch(502, 5772)).toBeCloseTo(1, 3);
-    expect(lightMatch(700, 5772)).toBeLessThan(1);
-    expect(lightMatch(966, 3000)).toBeCloseTo(1, 3);
-    expect(lightMatch(966, 3000)).toBeGreaterThan(lightMatch(500, 3000));
+    // Photons per watt, relative to the best pigment under the Sun (636 nm)
+    expect(lightMatch(636, 5772)).toBeCloseTo(1, 3);
+    expect(lightMatch(500, 5772)).toBeLessThan(1);
+    // A 3,000 K red dwarf: far-red pigments catch about as many photons as the Sun's best,
+    // oxygen-making ones (≤ 750 nm) little more than half
+    expect(lightMatch(1100, 3000)).toBeCloseTo(0.98, 2);
+    expect(lightMatch(750, 3000)).toBeCloseTo(0.585, 2);
   });
 
   it("yields 1/18 as much without oxygen, and needs more O₂ for a bigger body", () => {

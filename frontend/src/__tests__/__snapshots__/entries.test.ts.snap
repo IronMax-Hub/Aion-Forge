@@ -32,7 +32,7 @@ exports[`reference entries > a frozen living world 1`] = `
       },
     },
   ],
-  "citation": "AF-U-0001-86A0 · v19 · 0000 e",
+  "citation": "AF-U-0001-86A0 · v20 · 0000 e",
   "designation": "0000 e",
   "facts": [
     {
@@ -208,7 +208,7 @@ exports[`reference entries > a gas giant and its star 1`] = `
       },
     },
   ],
-  "citation": "AF-U-0001-86A0 · v19 · 0006 f",
+  "citation": "AF-U-0001-86A0 · v20 · 0006 f",
   "designation": "0006 f",
   "facts": [
     {
@@ -328,7 +328,7 @@ exports[`reference entries > a gas giant and its star 2`] = `
       },
     },
   ],
-  "citation": "AF-U-0001-86A0 · v19 · Star 0006",
+  "citation": "AF-U-0001-86A0 · v20 · Star 0006",
   "designation": "Star 0006",
   "facts": [
     {
@@ -460,17 +460,17 @@ exports[`reference entries > a world of ruins 1`] = `
 {
   "chronicle": [
     {
-      "agoGyr": 13.128310392340644,
+      "agoGyr": 12.68333368269261,
       "sentence": {
         "sources": [
           "star.age",
           "planet.orbitalIndex",
         ],
-        "text": "The planet formed at 0.264 AU.",
+        "text": "The planet formed at 0.664 AU.",
       },
     },
     {
-      "agoGyr": 12.488310392340646,
+      "agoGyr": 11.963333682692609,
       "sentence": {
         "sources": [
           "planet.life.startedGyr",
@@ -479,7 +479,7 @@ exports[`reference entries > a world of ruins 1`] = `
       },
     },
     {
-      "agoGyr": 10.288310392340644,
+      "agoGyr": 10.563333682692608,
       "sentence": {
         "sources": [
           "planet.life.phylogeny.firsts.light",
@@ -488,25 +488,7 @@ exports[`reference entries > a world of ruins 1`] = `
       },
     },
     {
-      "agoGyr": 10.088310392340645,
-      "sentence": {
-        "sources": [
-          "planet.life.phylogeny.firsts.land",
-        ],
-        "text": "Life first moved onto land.",
-      },
-    },
-    {
-      "agoGyr": 6.988310392340645,
-      "sentence": {
-        "sources": [
-          "planet.worldEvents.oxidation",
-        ],
-        "text": "Oxygen built up in the air for the first time.",
-      },
-    },
-    {
-      "agoGyr": 6.588310392340645,
+      "agoGyr": 9.363333682692609,
       "sentence": {
         "sources": [
           "planet.life.phylogeny.firsts.multicellular",
@@ -515,7 +497,34 @@ exports[`reference entries > a world of ruins 1`] = `
       },
     },
     {
-      "agoGyr": 0.48831039234064555,
+      "agoGyr": 8.66333368269261,
+      "sentence": {
+        "sources": [
+          "planet.life.phylogeny.firsts.land",
+        ],
+        "text": "Life first moved onto land.",
+      },
+    },
+    {
+      "agoGyr": 7.863333682692609,
+      "sentence": {
+        "sources": [
+          "planet.worldEvents.oxidation",
+        ],
+        "text": "Oxygen built up in the air for the first time.",
+      },
+    },
+    {
+      "agoGyr": 3.4633336826926087,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Mass extinction: asteroid impact ended 30% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 3.2633336826926094,
       "sentence": {
         "sources": [
           "civilization.ageGyr",
@@ -524,7 +533,25 @@ exports[`reference entries > a world of ruins 1`] = `
       },
     },
     {
-      "agoGyr": 0.46963657497555367,
+      "agoGyr": 3.0493560918492513,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.agriculture",
+        ],
+        "text": "Systematic food cultivation begins.",
+      },
+    },
+    {
+      "agoGyr": 2.999260672829114,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.writing",
+        ],
+        "text": "Knowledge preserved across generations.",
+      },
+    },
+    {
+      "agoGyr": 2.9575739340784706,
       "sentence": {
         "sources": [
           "civilization.milestones.first-cities",
@@ -533,7 +560,16 @@ exports[`reference entries > a world of ruins 1`] = `
       },
     },
     {
-      "agoGyr": 0.38831039234064413,
+      "agoGyr": 2.4933336826926094,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.dark-age",
+        ],
+        "text": "Conflict and contraction.",
+      },
+    },
+    {
+      "agoGyr": 1.863333682692609,
       "sentence": {
         "sources": [
           "civilization.milestones.collapse",
@@ -542,12 +578,12 @@ exports[`reference entries > a world of ruins 1`] = `
       },
     },
   ],
-  "citation": "AF-U-0001-86A0 · v19 · 1660 c",
-  "designation": "1660 c",
+  "citation": "AF-U-0000-1E61 · v20 · ignition 1.2, entropy 0.9, emergence 2, intelligence 1.5 · 0800 e",
+  "designation": "0800 e",
   "facts": [
     {
       "label": "Designation",
-      "value": "1660 c",
+      "value": "0800 e",
     },
     {
       "label": "Type",
@@ -555,63 +591,63 @@ exports[`reference entries > a world of ruins 1`] = `
     },
     {
       "label": "Orbit",
-      "value": "0.264 AU",
+      "value": "0.664 AU",
     },
     {
       "label": "Period",
-      "value": "71.2 days",
+      "value": "226 days",
     },
     {
       "label": "Mass",
-      "value": "1.23 M⊕",
+      "value": "0.485 M⊕",
     },
     {
       "label": "Radius",
-      "value": "1.15 R⊕",
+      "value": "0.743 R⊕",
     },
     {
       "label": "Gravity",
-      "value": "0.928 g",
+      "value": "0.879 g",
     },
     {
       "label": "Escape velocity",
-      "value": "11.6 km/s",
+      "value": "9.05 km/s",
     },
     {
       "label": "Day",
-      "value": "Tidally locked",
+      "value": "10.6 h",
     },
     {
       "label": "Tilt",
-      "value": "9.9°",
+      "value": "15.2°",
     },
     {
       "label": "Ocean / land / ice",
-      "value": "53% / 47% / 0%",
+      "value": "60% / 10% / 30%",
     },
     {
       "label": "Pressure",
-      "value": "2.87 bar (thick)",
+      "value": "0.547 bar (thin)",
     },
     {
       "label": "Mean temperature",
-      "value": "300 K",
+      "value": "272 K",
     },
     {
       "label": "Temperature range",
-      "value": "278–367 K",
+      "value": "233–293 K",
     },
     {
       "label": "Main gases",
-      "value": "N₂ 92.6%, O₂ 6.47%, H₂O 0.919%",
+      "value": "N₂ 98.9%, H₂O 0.806%, CO₂ 0.22%",
     },
     {
       "label": "Habitability",
-      "value": "0.88",
+      "value": "0.77",
     },
     {
       "label": "Life",
-      "value": "Complex Ecosystems",
+      "value": "Microbial Life",
     },
     {
       "label": "Living lineages",
@@ -619,11 +655,11 @@ exports[`reference entries > a world of ruins 1`] = `
     },
     {
       "label": "Largest organism",
-      "value": "7.5 g",
+      "value": "510 ng",
     },
     {
       "label": "First mind",
-      "value": "0.488 Gyr ago",
+      "value": "3.26 Gyr ago",
     },
     {
       "label": "Civilization",
@@ -634,7 +670,7 @@ exports[`reference entries > a world of ruins 1`] = `
     {
       "link": {
         "kind": "star",
-        "starId": 1660,
+        "starId": 800,
       },
       "sources": [
         "planet.type",
@@ -642,44 +678,50 @@ exports[`reference entries > a world of ruins 1`] = `
         "star.classification",
         "planet.orbitalRadius",
       ],
-      "text": "Rocky planet orbiting a K6 V star at 0.264 AU.",
+      "text": "Rocky planet orbiting a K3 V star at 0.664 AU.",
     },
     {
       "sources": [
         "star.age",
         "planet.orbitalIndex",
       ],
-      "text": "Formed 13.1 Gyr ago.",
+      "text": "Formed 12.7 Gyr ago.",
     },
     {
       "link": {
         "kind": "biosphere",
-        "planetIndex": 1,
-        "starId": 1660,
+        "planetIndex": 3,
+        "starId": 800,
       },
       "sources": [
         "planet.life.startedGyr",
         "star.age",
       ],
-      "text": "Life emerged 12.5 Gyr ago.",
+      "text": "Life emerged 12 Gyr ago.",
+    },
+    {
+      "sources": [
+        "biosphere.extinctions",
+      ],
+      "text": "Survived 1 mass extinction.",
     },
     {
       "link": {
         "kind": "civilization",
-        "planetIndex": 1,
-        "starId": 1660,
+        "planetIndex": 3,
+        "starId": 800,
       },
       "sources": [
         "civilization.techLevel",
         "civilization.ageGyr",
       ],
-      "text": "Developed a primitive civilization 0.488 Gyr ago.",
+      "text": "Developed an agricultural civilization 3.26 Gyr ago.",
     },
     {
       "sources": [
         "civilization.extinctAgoGyr",
       ],
-      "text": "Its species died out 0.388 Gyr ago.",
+      "text": "Its species died out 1.86 Gyr ago.",
     },
     {
       "sources": [
@@ -688,7 +730,14 @@ exports[`reference entries > a world of ruins 1`] = `
         "planet.surface.pressureBar",
         "planet.surface.o2Bar",
       ],
-      "text": "Its civilization never had fire: its species lives in water.",
+      "text": "Its civilization never had fire: too little oxygen (0 bar).",
+    },
+    {
+      "sources": [
+        "planet.formationAtmosphere",
+        "planet.atmosphere",
+      ],
+      "text": "Formed with moderate air; thin today.",
     },
   ],
   "limits": [
@@ -705,41 +754,27 @@ exports[`reference entries > a world of ruins 1`] = `
       "text": "When life began is a chance event in this model; its date is not predicted by the conditions.",
     },
   ],
-  "notable": [
-    {
-      "sources": [
-        "index.lifeBeganGyr",
-        "star.age",
-      ],
-      "text": "Life began here longer ago than 97% of the other worlds where it began.",
-    },
-    {
-      "sources": [
-        "index.lifeStage",
-      ],
-      "text": "One of 2 worlds with complex ecosystems today.",
-    },
-  ],
+  "notable": [],
   "seeAlso": [
     {
       "kind": "star",
-      "starId": 1660,
+      "starId": 800,
     },
     {
       "kind": "biosphere",
-      "planetIndex": 1,
-      "starId": 1660,
+      "planetIndex": 3,
+      "starId": 800,
     },
     {
       "kind": "civilization",
-      "planetIndex": 1,
-      "starId": 1660,
+      "planetIndex": 3,
+      "starId": 800,
     },
   ],
   "subject": {
     "kind": "planet",
-    "planetIndex": 1,
-    "starId": 1660,
+    "planetIndex": 3,
+    "starId": 800,
   },
   "title": "Rocky planet",
 }
@@ -749,7 +784,7 @@ exports[`reference entries > a world of ruins 2`] = `
 {
   "chronicle": [
     {
-      "agoGyr": 0.48831039234064555,
+      "agoGyr": 3.2633336826926094,
       "sentence": {
         "sources": [
           "civilization.ageGyr",
@@ -758,7 +793,25 @@ exports[`reference entries > a world of ruins 2`] = `
       },
     },
     {
-      "agoGyr": 0.46963657497555367,
+      "agoGyr": 3.0493560918492513,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.agriculture",
+        ],
+        "text": "Systematic food cultivation begins.",
+      },
+    },
+    {
+      "agoGyr": 2.999260672829114,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.writing",
+        ],
+        "text": "Knowledge preserved across generations.",
+      },
+    },
+    {
+      "agoGyr": 2.9575739340784706,
       "sentence": {
         "sources": [
           "civilization.milestones.first-cities",
@@ -767,7 +820,16 @@ exports[`reference entries > a world of ruins 2`] = `
       },
     },
     {
-      "agoGyr": 0.38831039234064413,
+      "agoGyr": 2.4933336826926094,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.dark-age",
+        ],
+        "text": "Conflict and contraction.",
+      },
+    },
+    {
+      "agoGyr": 1.863333682692609,
       "sentence": {
         "sources": [
           "civilization.milestones.collapse",
@@ -776,20 +838,20 @@ exports[`reference entries > a world of ruins 2`] = `
       },
     },
   ],
-  "citation": "AF-U-0001-86A0 · v19 · 1660 c",
-  "designation": "1660 c",
+  "citation": "AF-U-0000-1E61 · v20 · ignition 1.2, entropy 0.9, emergence 2, intelligence 1.5 · 0800 e",
+  "designation": "0800 e",
   "facts": [
     {
       "label": "Species",
-      "value": "1660 c · L-842",
+      "value": "0800 e · L-606",
     },
     {
       "label": "Body mass",
-      "value": "270 g",
+      "value": "1.8 g",
     },
     {
       "label": "Habitat",
-      "value": "Shallow water",
+      "value": "Land",
     },
     {
       "label": "Stage",
@@ -797,19 +859,19 @@ exports[`reference entries > a world of ruins 2`] = `
     },
     {
       "label": "Highest stage",
-      "value": "Primitive",
+      "value": "Agricultural",
     },
     {
       "label": "Age",
-      "value": "0.488 Gyr",
+      "value": "3.26 Gyr",
     },
     {
       "label": "Peak population",
-      "value": "36.1 billion",
+      "value": "81.7 billion",
     },
     {
       "label": "Fire",
-      "value": "Possible",
+      "value": "Not possible",
     },
     {
       "label": "Gases it adds to the air",
@@ -821,25 +883,25 @@ exports[`reference entries > a world of ruins 2`] = `
       "sources": [
         "planet.life.phylogeny.mind",
       ],
-      "text": "A mind arose here 0.488 Gyr ago, in a species of 270 g bodies living in shallow water.",
+      "text": "A mind arose here 3.26 Gyr ago, in a species of 1.8 g bodies living in land.",
     },
     {
       "link": {
         "kind": "civilization",
-        "planetIndex": 1,
-        "starId": 1660,
+        "planetIndex": 3,
+        "starId": 800,
       },
       "sources": [
         "civilization.techLevel",
         "civilization.ageGyr",
       ],
-      "text": "Developed a primitive civilization 0.488 Gyr ago.",
+      "text": "Developed an agricultural civilization 3.26 Gyr ago.",
     },
     {
       "sources": [
         "civilization.extinctAgoGyr",
       ],
-      "text": "Its species died out 0.388 Gyr ago.",
+      "text": "Its species died out 1.86 Gyr ago.",
     },
     {
       "sources": [
@@ -848,7 +910,7 @@ exports[`reference entries > a world of ruins 2`] = `
         "planet.surface.pressureBar",
         "planet.surface.o2Bar",
       ],
-      "text": "Its civilization never had fire: its species lives in water.",
+      "text": "Its civilization never had fire: too little oxygen (0 bar).",
     },
   ],
   "limits": [
@@ -871,30 +933,23 @@ exports[`reference entries > a world of ruins 2`] = `
       "text": "Its milestone dates are placed by formula, not lived.",
     },
   ],
-  "notable": [
-    {
-      "sources": [
-        "index.mindGyr",
-      ],
-      "text": "One of 1 worlds where a mind arose.",
-    },
-  ],
+  "notable": [],
   "seeAlso": [
     {
       "kind": "planet",
-      "planetIndex": 1,
-      "starId": 1660,
+      "planetIndex": 3,
+      "starId": 800,
     },
     {
       "kind": "biosphere",
-      "planetIndex": 1,
-      "starId": 1660,
+      "planetIndex": 3,
+      "starId": 800,
     },
   ],
   "subject": {
     "kind": "civilization",
-    "planetIndex": 1,
-    "starId": 1660,
+    "planetIndex": 3,
+    "starId": 800,
   },
   "title": "Ruins of a civilization",
 }
@@ -977,7 +1032,16 @@ exports[`reference entries > an Earth-like world 1`] = `
       },
     },
     {
-      "agoGyr": 2.749417550279759,
+      "agoGyr": 2.449417550279758,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Mass extinction: asteroid impact ended 26% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 1.1494175502797583,
       "sentence": {
         "sources": [
           "planet.worldEvents.oxidation",
@@ -986,7 +1050,7 @@ exports[`reference entries > an Earth-like world 1`] = `
       },
     },
     {
-      "agoGyr": 0.5494175502797587,
+      "agoGyr": 0.14941755027975923,
       "sentence": {
         "sources": [
           "planet.life.phylogeny.firsts.multicellular",
@@ -995,7 +1059,7 @@ exports[`reference entries > an Earth-like world 1`] = `
       },
     },
   ],
-  "citation": "AF-U-0001-86A0 · v19 · 0256 d",
+  "citation": "AF-U-0001-86A0 · v20 · 0256 d",
   "designation": "0256 d",
   "facts": [
     {
@@ -1040,11 +1104,11 @@ exports[`reference entries > an Earth-like world 1`] = `
     },
     {
       "label": "Ocean / land / ice",
-      "value": "45% / 26% / 29%",
+      "value": "44% / 26% / 30%",
     },
     {
       "label": "Pressure",
-      "value": "1.13 bar (moderate)",
+      "value": "1.1 bar (moderate)",
     },
     {
       "label": "Mean temperature",
@@ -1052,15 +1116,15 @@ exports[`reference entries > an Earth-like world 1`] = `
     },
     {
       "label": "Temperature range",
-      "value": "243–284 K",
+      "value": "242–283 K",
     },
     {
       "label": "Main gases",
-      "value": "N₂ 86.6%, O₂ 13%, H₂O 0.325%",
+      "value": "N₂ 89%, O₂ 10.6%, H₂O 0.313%",
     },
     {
       "label": "Habitability",
-      "value": "0.93",
+      "value": "0.91",
     },
     {
       "label": "Life",
@@ -1072,7 +1136,7 @@ exports[`reference entries > an Earth-like world 1`] = `
     },
     {
       "label": "Largest organism",
-      "value": "47 µg",
+      "value": "5.9 µg",
     },
   ],
   "lede": [
@@ -1112,7 +1176,7 @@ exports[`reference entries > an Earth-like world 1`] = `
       "sources": [
         "biosphere.extinctions",
       ],
-      "text": "Survived 1 mass extinction.",
+      "text": "Survived 2 mass extinctions.",
     },
   ],
   "limits": [
@@ -1132,9 +1196,15 @@ exports[`reference entries > an Earth-like world 1`] = `
   "notable": [
     {
       "sources": [
+        "index.massExtinctions",
+      ],
+      "text": "More mass extinctions (2) than 95% of the other worlds where life began.",
+    },
+    {
+      "sources": [
         "index.lifeStage",
       ],
-      "text": "One of 2 worlds with multicellular life today.",
+      "text": "One of 1 worlds with multicellular life today.",
     },
     {
       "sources": [
@@ -1169,17 +1239,17 @@ exports[`reference entries > an ocean world with complex life 1`] = `
 {
   "chronicle": [
     {
-      "agoGyr": 7.222967609288171,
+      "agoGyr": 8.232086941441521,
       "sentence": {
         "sources": [
           "star.age",
           "planet.orbitalIndex",
         ],
-        "text": "The planet formed at 0.382 AU.",
+        "text": "The planet formed at 0.646 AU.",
       },
     },
     {
-      "agoGyr": 6.712967609288171,
+      "agoGyr": 7.712086941441521,
       "sentence": {
         "sources": [
           "planet.life.startedGyr",
@@ -1188,7 +1258,7 @@ exports[`reference entries > an ocean world with complex life 1`] = `
       },
     },
     {
-      "agoGyr": 6.312967609288171,
+      "agoGyr": 5.612086941441521,
       "sentence": {
         "sources": [
           "planet.life.phylogeny.firsts.light",
@@ -1197,7 +1267,7 @@ exports[`reference entries > an ocean world with complex life 1`] = `
       },
     },
     {
-      "agoGyr": 3.7129676092881705,
+      "agoGyr": 4.812086941441521,
       "sentence": {
         "sources": [
           "planet.worldEvents.oxidation",
@@ -1206,7 +1276,7 @@ exports[`reference entries > an ocean world with complex life 1`] = `
       },
     },
     {
-      "agoGyr": 2.8129676092881706,
+      "agoGyr": 3.312086941441521,
       "sentence": {
         "sources": [
           "planet.life.phylogeny.firsts.multicellular",
@@ -1214,13 +1284,94 @@ exports[`reference entries > an ocean world with complex life 1`] = `
         "text": "Life grew beyond single cells: the first bodies heavier than a microgram.",
       },
     },
+    {
+      "agoGyr": 1.312086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Mass extinction: asteroid impact ended 25% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 1.2120869414415214,
+      "sentence": {
+        "sources": [
+          "civilization.ageGyr",
+        ],
+        "text": "An intelligent species evolved — curious, cooperative, and aware of their own existence.",
+      },
+    },
+    {
+      "agoGyr": 1.1349331468497001,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.agriculture",
+        ],
+        "text": "Systematic food cultivation begins.",
+      },
+    },
+    {
+      "agoGyr": 1.1006212328894716,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.writing",
+        ],
+        "text": "Knowledge preserved across generations.",
+      },
+    },
+    {
+      "agoGyr": 0.9971474236566347,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.first-cities",
+        ],
+        "text": "Permanent settlements established.",
+      },
+    },
+    {
+      "agoGyr": 0.5454391236486846,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.dark-age",
+        ],
+        "text": "Conflict and contraction.",
+      },
+    },
+    {
+      "agoGyr": 0.4805556766078336,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.collapse",
+        ],
+        "text": "Internal conflict fractured the civilization.",
+      },
+    },
+    {
+      "agoGyr": 0.24241738828830428,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.golden-age",
+        ],
+        "text": "An era of prosperity and discovery.",
+      },
+    },
+    {
+      "agoGyr": 0.2402778383039168,
+      "sentence": {
+        "sources": [
+          "civilization.milestones.recovery",
+        ],
+        "text": "Society rebuilt from remnants.",
+      },
+    },
   ],
-  "citation": "AF-U-0000-002A · v19 · 0286 f",
-  "designation": "0286 f",
+  "citation": "AF-U-0000-1E61 · v20 · ignition 1.2, entropy 0.9, emergence 2, intelligence 1.5 · 1155 e",
+  "designation": "1155 e",
   "facts": [
     {
       "label": "Designation",
-      "value": "0286 f",
+      "value": "1155 e",
     },
     {
       "label": "Type",
@@ -1228,35 +1379,35 @@ exports[`reference entries > an ocean world with complex life 1`] = `
     },
     {
       "label": "Orbit",
-      "value": "0.382 AU",
+      "value": "0.646 AU",
     },
     {
       "label": "Period",
-      "value": "127 days",
+      "value": "214 days",
     },
     {
       "label": "Mass",
-      "value": "1.1 M⊕",
+      "value": "1.53 M⊕",
     },
     {
       "label": "Radius",
-      "value": "0.952 R⊕",
+      "value": "0.947 R⊕",
     },
     {
       "label": "Gravity",
-      "value": "1.21 g",
+      "value": "1.71 g",
     },
     {
       "label": "Escape velocity",
-      "value": "12 km/s",
+      "value": "14.2 km/s",
     },
     {
       "label": "Day",
-      "value": "35.5 h",
+      "value": "41.9 h",
     },
     {
       "label": "Tilt",
-      "value": "16.1°",
+      "value": "59.3°",
     },
     {
       "label": "Ocean / land / ice",
@@ -1264,23 +1415,23 @@ exports[`reference entries > an ocean world with complex life 1`] = `
     },
     {
       "label": "Pressure",
-      "value": "3.67 bar (thick)",
+      "value": "1.26 bar (moderate)",
     },
     {
       "label": "Mean temperature",
-      "value": "273 K",
+      "value": "296 K",
     },
     {
       "label": "Temperature range",
-      "value": "267–276 K",
+      "value": "295–296 K",
     },
     {
       "label": "Main gases",
-      "value": "N₂ 93.3%, O₂ 6.3%, CO₂ 0.256%",
+      "value": "N₂ 77.2%, O₂ 21.2%, H₂O 1.6%",
     },
     {
       "label": "Habitability",
-      "value": "0.88",
+      "value": "0.99",
     },
     {
       "label": "Life",
@@ -1292,14 +1443,22 @@ exports[`reference entries > an ocean world with complex life 1`] = `
     },
     {
       "label": "Largest organism",
-      "value": "2.6 g",
+      "value": "73 g",
+    },
+    {
+      "label": "First mind",
+      "value": "1.21 Gyr ago",
+    },
+    {
+      "label": "Civilization",
+      "value": "Agricultural",
     },
   ],
   "lede": [
     {
       "link": {
         "kind": "star",
-        "starId": 286,
+        "starId": 1155,
       },
       "sources": [
         "planet.type",
@@ -1307,26 +1466,59 @@ exports[`reference entries > an ocean world with complex life 1`] = `
         "star.classification",
         "planet.orbitalRadius",
       ],
-      "text": "Ocean world orbiting an M0 V star at 0.382 AU.",
+      "text": "Ocean world orbiting a K2 V star at 0.646 AU.",
     },
     {
       "sources": [
         "star.age",
         "planet.orbitalIndex",
       ],
-      "text": "Formed 7.22 Gyr ago.",
+      "text": "Formed 8.23 Gyr ago.",
     },
     {
       "link": {
         "kind": "biosphere",
-        "planetIndex": 4,
-        "starId": 286,
+        "planetIndex": 3,
+        "starId": 1155,
       },
       "sources": [
         "planet.life.startedGyr",
         "star.age",
       ],
-      "text": "Life emerged 6.71 Gyr ago.",
+      "text": "Life emerged 7.71 Gyr ago.",
+    },
+    {
+      "sources": [
+        "biosphere.extinctions",
+      ],
+      "text": "Survived 1 mass extinction.",
+    },
+    {
+      "link": {
+        "kind": "civilization",
+        "planetIndex": 3,
+        "starId": 1155,
+      },
+      "sources": [
+        "civilization.techLevel",
+        "civilization.ageGyr",
+      ],
+      "text": "Developed an agricultural civilization 1.21 Gyr ago.",
+    },
+    {
+      "sources": [
+        "civilization.techStage",
+      ],
+      "text": "It is active today.",
+    },
+    {
+      "sources": [
+        "planet.life.phylogeny.mind.habitat",
+        "planet.surface.landFraction",
+        "planet.surface.pressureBar",
+        "planet.surface.o2Bar",
+      ],
+      "text": "Its civilization never had fire: its species lives in water, and no exposed land.",
     },
     {
       "sources": [
@@ -1352,12 +1544,6 @@ exports[`reference entries > an ocean world with complex life 1`] = `
   "notable": [
     {
       "sources": [
-        "index.lifeStage",
-      ],
-      "text": "One of 1 worlds with complex ecosystems today.",
-    },
-    {
-      "sources": [
         "planet.isRare",
         "planet.type",
         "planet.temperature",
@@ -1368,18 +1554,23 @@ exports[`reference entries > an ocean world with complex life 1`] = `
   "seeAlso": [
     {
       "kind": "star",
-      "starId": 286,
+      "starId": 1155,
     },
     {
       "kind": "biosphere",
-      "planetIndex": 4,
-      "starId": 286,
+      "planetIndex": 3,
+      "starId": 1155,
+    },
+    {
+      "kind": "civilization",
+      "planetIndex": 3,
+      "starId": 1155,
     },
   ],
   "subject": {
     "kind": "planet",
-    "planetIndex": 4,
-    "starId": 286,
+    "planetIndex": 3,
+    "starId": 1155,
   },
   "title": "Ocean world",
 }
@@ -1389,7 +1580,7 @@ exports[`reference entries > an ocean world with complex life 2`] = `
 {
   "chronicle": [
     {
-      "agoGyr": 6.712967609288171,
+      "agoGyr": 7.712086941441521,
       "sentence": {
         "sources": [
           "planet.life.startedGyr",
@@ -1398,115 +1589,25 @@ exports[`reference entries > an ocean world with complex life 2`] = `
       },
     },
     {
-      "agoGyr": 6.312967609288171,
-      "sentence": {
-        "sources": [
-          "planet.life.phylogeny.firsts.light",
-        ],
-        "text": "The first organisms that live on starlight appeared.",
-      },
-    },
-    {
-      "agoGyr": 5.812967609288171,
+      "agoGyr": 7.312086941441521,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
         ],
-        "text": "Volcanic pulse ended 3% of living lineages.",
+        "text": "Volcanic pulse ended 20% of living lineages.",
       },
     },
     {
-      "agoGyr": 5.61296760928817,
+      "agoGyr": 7.112086941441521,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
         ],
-        "text": "Volcanic pulse ended 3% of living lineages.",
+        "text": "Volcanic pulse ended 11% of living lineages.",
       },
     },
     {
-      "agoGyr": 5.212967609288171,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Volcanic pulse ended 5% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 4.812967609288171,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Asteroid impact ended 7% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 4.512967609288171,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Volcanic pulse ended 3% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 4.11296760928817,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Volcanic pulse ended 3% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 3.9129676092881707,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Volcanic pulse ended 3% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 3.7129676092881705,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Volcanic pulse ended 6% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 3.7129676092881705,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Climate shift ended 9% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 2.8129676092881706,
-      "sentence": {
-        "sources": [
-          "planet.life.phylogeny.firsts.multicellular",
-        ],
-        "text": "Life grew beyond single cells: the first bodies heavier than a microgram.",
-      },
-    },
-    {
-      "agoGyr": 2.8129676092881706,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Volcanic pulse ended 3% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 2.712967609288171,
+      "agoGyr": 6.512086941441521,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
@@ -1515,16 +1616,115 @@ exports[`reference entries > an ocean world with complex life 2`] = `
       },
     },
     {
-      "agoGyr": 2.4129676092881702,
+      "agoGyr": 6.412086941441521,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
         ],
-        "text": "Volcanic pulse ended 12% of living lineages.",
+        "text": "Volcanic pulse ended 9% of living lineages.",
       },
     },
     {
-      "agoGyr": 2.212967609288171,
+      "agoGyr": 6.212086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 3% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 5.912086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 5% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 5.612086941441521,
+      "sentence": {
+        "sources": [
+          "planet.life.phylogeny.firsts.light",
+        ],
+        "text": "The first organisms that live on starlight appeared.",
+      },
+    },
+    {
+      "agoGyr": 5.412086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 3% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 5.312086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Asteroid impact ended 6% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 4.912086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Asteroid impact ended 3% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 4.812086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 7% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 4.812086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Climate shift ended 5% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 4.612086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 2% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 4.312086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 3% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 4.212086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 3% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 4.112086941441521,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
@@ -1533,7 +1733,52 @@ exports[`reference entries > an ocean world with complex life 2`] = `
       },
     },
     {
-      "agoGyr": 2.1129676092881704,
+      "agoGyr": 4.012086941441521,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Asteroid impact ended 10% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 3.7120869414415214,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 8% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 3.312086941441521,
+      "sentence": {
+        "sources": [
+          "planet.life.phylogeny.firsts.multicellular",
+        ],
+        "text": "Life grew beyond single cells: the first bodies heavier than a microgram.",
+      },
+    },
+    {
+      "agoGyr": 3.2120869414415214,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Asteroid impact ended 10% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 2.9120869414415207,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 5% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 2.812086941441521,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
@@ -1542,62 +1787,53 @@ exports[`reference entries > an ocean world with complex life 2`] = `
       },
     },
     {
-      "agoGyr": 1.9129676092881702,
+      "agoGyr": 1.312086941441521,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
         ],
-        "text": "Asteroid impact ended 22% of living lineages.",
+        "text": "Mass extinction: asteroid impact ended 25% of living lineages.",
       },
     },
     {
-      "agoGyr": 1.712967609288171,
+      "agoGyr": 0.7120869414415214,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
         ],
-        "text": "Asteroid impact ended 14% of living lineages.",
+        "text": "Asteroid impact ended 15% of living lineages.",
       },
     },
     {
-      "agoGyr": 1.3129676092881706,
+      "agoGyr": 0.11208694144152176,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
         ],
-        "text": "Asteroid impact ended 14% of living lineages.",
+        "text": "Asteroid impact ended 17% of living lineages.",
       },
     },
     {
-      "agoGyr": 1.212967609288171,
+      "agoGyr": 0.11208694144152176,
+      "sentence": {
+        "sources": [
+          "biosphere.extinctions",
+        ],
+        "text": "Volcanic pulse ended 11% of living lineages.",
+      },
+    },
+    {
+      "agoGyr": 0.012086941441520338,
       "sentence": {
         "sources": [
           "biosphere.extinctions",
         ],
         "text": "Volcanic pulse ended 3% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 0.9129676092881702,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Volcanic pulse ended 10% of living lineages.",
-      },
-    },
-    {
-      "agoGyr": 0.1129676092881704,
-      "sentence": {
-        "sources": [
-          "biosphere.extinctions",
-        ],
-        "text": "Asteroid impact ended 18% of living lineages.",
       },
     },
   ],
-  "citation": "AF-U-0000-002A · v19 · 0286 f",
-  "designation": "0286 f",
+  "citation": "AF-U-0000-1E61 · v20 · ignition 1.2, entropy 0.9, emergence 2, intelligence 1.5 · 1155 e",
+  "designation": "1155 e",
   "facts": [
     {
       "label": "Stage",
@@ -1605,7 +1841,7 @@ exports[`reference entries > an ocean world with complex life 2`] = `
     },
     {
       "label": "Age",
-      "value": "6.71 Gyr",
+      "value": "7.71 Gyr",
     },
     {
       "label": "Living lineages",
@@ -1617,15 +1853,15 @@ exports[`reference entries > an ocean world with complex life 2`] = `
     },
     {
       "label": "Largest body",
-      "value": "2.6 g",
+      "value": "73 g",
     },
     {
       "label": "Oldest living lineage",
-      "value": "0286 f · L-324, arose 2.01 Gyr ago",
+      "value": "1155 e · L-175, arose 4.91 Gyr ago",
     },
     {
       "label": "Pigment absorbs at",
-      "value": "816 nm (L-324)",
+      "value": "764 nm (L-534)",
     },
   ],
   "lede": [
@@ -1634,7 +1870,7 @@ exports[`reference entries > an ocean world with complex life 2`] = `
         "biosphere.stage",
         "biosphere.ageGyr",
       ],
-      "text": "Complex ecosystems, 6.71 Gyr old.",
+      "text": "Complex ecosystems, 7.71 Gyr old.",
     },
     {
       "sources": [
@@ -1658,25 +1894,23 @@ exports[`reference entries > an ocean world with complex life 2`] = `
       "text": "The record keeps at most 32 living lineages at once.",
     },
   ],
-  "notable": [
-    {
-      "sources": [
-        "index.largestLog10Kg",
-      ],
-      "text": "Its largest body is heavier than 100% of the largest on the other worlds with life today.",
-    },
-  ],
+  "notable": [],
   "seeAlso": [
     {
       "kind": "planet",
-      "planetIndex": 4,
-      "starId": 286,
+      "planetIndex": 3,
+      "starId": 1155,
+    },
+    {
+      "kind": "civilization",
+      "planetIndex": 3,
+      "starId": 1155,
     },
   ],
   "subject": {
     "kind": "biosphere",
-    "planetIndex": 4,
-    "starId": 286,
+    "planetIndex": 3,
+    "starId": 1155,
   },
   "title": "Complex Ecosystems",
 }
@@ -1695,7 +1929,7 @@ exports[`reference entries > the galaxy 1`] = `
       },
     },
   ],
-  "citation": "AF-U-0001-86A0 · v19 · Galaxy",
+  "citation": "AF-U-0001-86A0 · v20 · Galaxy",
   "designation": "Galaxy",
   "facts": [
     {
@@ -1712,27 +1946,27 @@ exports[`reference entries > the galaxy 1`] = `
     },
     {
       "label": "Planets",
-      "value": "1,032",
+      "value": "1,029",
     },
     {
       "label": "Worlds where life began",
-      "value": "316",
+      "value": "314",
     },
     {
       "label": "Worlds with life today",
-      "value": "211",
+      "value": "210",
     },
     {
       "label": "Minds",
-      "value": "1",
+      "value": "0",
     },
     {
       "label": "Civilizations",
-      "value": "1 (0 endure)",
+      "value": "0 (0 endure)",
     },
     {
       "label": "Great Filter",
-      "value": "Life's oxygen filled the air (14%)",
+      "value": "Life's oxygen filled the air (9%)",
     },
   ],
   "lede": [
@@ -1758,7 +1992,7 @@ exports[`reference entries > the galaxy 1`] = `
         "index.lifeBeganGyr",
         "index.lifeStage",
       ],
-      "text": "Life began on 316 of its 1,032 planets and lives on 211 today.",
+      "text": "Life began on 314 of its 1,029 planets and lives on 210 today.",
     },
     {
       "link": {
@@ -1774,17 +2008,10 @@ exports[`reference entries > the galaxy 1`] = `
     },
     {
       "sources": [
-        "index.mindGyr",
-        "index.civilizationStage",
-      ],
-      "text": "Minds arose on 1 worlds; 1 built civilizations, and 0 endure.",
-    },
-    {
-      "sources": [
         "index",
         "greatFilter.funnelOf",
       ],
-      "text": "The steepest gate of its Great Filter is “Life's oxygen filled the air”: 14% of the 50 worlds that reached it passed.",
+      "text": "The steepest gate of its Great Filter is “Life's oxygen filled the air”: 9% of the 47 worlds that reached it passed.",
     },
   ],
   "limits": [
